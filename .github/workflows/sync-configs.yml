@@ -83,6 +83,9 @@ jobs:
                           continue
                       parts = [p.strip() for p in line.split(',')]
                       if len(parts) == 3:
+                          alias = {'HOST': 'DOMAIN', 'HOST-SUFFIX': 'DOMAIN-SUFFIX',
+                                   'HOST-KEYWORD': 'DOMAIN-KEYWORD', 'IP-CIDR': 'IP-CIDR'}
+                          parts[0] = alias.get(parts[0].upper(), parts[0].upper())
                           rules.append(parts)
               return rules
 
