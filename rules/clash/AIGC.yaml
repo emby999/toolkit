@@ -68,4 +68,4 @@ payload:
   - DOMAIN-KEYWORD,alkalimakersuite-pa.clients6.google.com
 # === 我的规则（custom.txt 合并，勿手动改）===
   - DOMAIN-SUFFIX,auth.meta.com
-  - host-suffix,muse.ai
+  - DOMAIN-SUFFIX,muse.ai
