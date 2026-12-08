@@ -7,7 +7,9 @@
 格式：`类型,域名,策略组`
 
 - 类型：DOMAIN 精确域名 / DOMAIN-SUFFIX 域名后缀 / DOMAIN-KEYWORD 关键词 / IP-CIDR IP段 / IP-CIDR6 IPv6段
-- 策略组：DIRECT 直连（并进国内集）/ PROXY 代理（并进国外集）/ 人工智能 AI组（并进AI集）/ REJECT 拦截
+- 策略组：DIRECT 直连（并进国内集）/ 人工智能 AI组（并进AI集）/ REJECT 拦截
+- 策略组也可以直接写规则集名字（如 YouTube、Telegram、Netflix）：自动合并进各平台同名规则集，跟随那个集挂的策略组；大小写不敏感，找不到同名集会跳过并警告
+- PROXY 是兜底：没命中国内集的域名默认走代理，一般不用写；写了只合并进 Shadowrocket/Surge/Clash 的国外集，Loon/QuantumultX/Egern 没有国外集、靠兜底策略
 - 写法随便：DOMAIN-SUFFIX 和 host-suffix 都认，大小写、全角逗号都行；策略组写直连、代理、AI、AIGC 也认
 - 合并时按各工具语法自动转换（QuantumultX 的 HOST-SUFFIX 带集名、Clash 国内集的 +.域名、Surge/Loon 的 DOMAIN-SUFFIX）
 - 认不出的行会跳过，不会让同步失败；已经在规则集里的域名自动去重，不重复加
@@ -17,7 +19,7 @@
 ```
 DOMAIN-SUFFIX,newsite.ai,人工智能
 host-suffix, example.cn, 直连
-DOMAIN-SUFFIX,example.com,PROXY
+DOMAIN-SUFFIX,example.com,YouTube
 ```
 
 ## 规则集文件夹
