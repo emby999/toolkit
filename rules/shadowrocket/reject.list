@@ -1,0 +1,52 @@
+# 穿山甲 / 巨量广告联盟（宝箱、激励、开屏主要走这套）
+DOMAIN-KEYWORD,pangolin-sdk-toutiao
+DOMAIN-KEYWORD,pglstatp-toutiao
+DOMAIN-KEYWORD,pangolin.snssdk.com
+DOMAIN-SUFFIX,gromore.com
+DOMAIN-KEYWORD,-ad-sign.byteimg.com
+DOMAIN-KEYWORD,asiad.byteactivity
+# 字节广告接口
+DOMAIN,ad.zijieapi.com
+DOMAIN-KEYWORD,ads3-normal
+DOMAIN-KEYWORD,ads5-normal
+DOMAIN,ad.toutiao.com
+DOMAIN,dsp.toutiao.com
+DOMAIN,nativeapp.toutiao.com
+DOMAIN,partner.toutiao.com
+DOMAIN,track.toutiao.com
+DOMAIN,dm.toutiao.com
+DOMAIN,is.snssdk.com
+DOMAIN,ib.snssdk.com
+DOMAIN,ic.snssdk.com
+# 广告统计 / 埋点（可加，偏激进）
+DOMAIN-SUFFIX,ctobsnssdk.com
+DOMAIN,extlog.snssdk.com
+DOMAIN,xlog.snssdk.com
+DOMAIN,sdfp.snssdk.com
+DOMAIN,temai.snssdk.com
+DOMAIN,applog.zijieapi.com
+DOMAIN,dm.pstatp.com
+DOMAIN,lf-event-manager.oceanengine.com
+# 穿山甲全家（用 pangolin 一个关键词替代原来的 pangolin-sdk-toutiao）
+DOMAIN-KEYWORD,pangolin
+DOMAIN-SUFFIX,pangle.io
+DOMAIN-SUFFIX,sgsnssdk.com
+DOMAIN,zlink.ugsdk.cn
+# 广告素材签名 / 品牌广告
+DOMAIN-KEYWORD,ad-sign
+DOMAIN-KEYWORD,-adbrand
+DOMAIN-KEYWORD,-ttam-
+# 字节广告 API 与埋点子域
+DOMAIN,i.snssdk.com
+DOMAIN,i-lq.snssdk.com
+DOMAIN,is-lq.snssdk.com
+DOMAIN,mon.toutiaocloud.com
+DOMAIN,mon.toutiaocloud.net
+DOMAIN,analytics.oceanengine.com
+DOMAIN,adshare.toutiao.com
+DOMAIN,log.snssdk.com
+# 激进项（先注释掉，有问题再逐条打开）
+# DOMAIN-KEYWORD,tnc3-
+# DOMAIN-KEYWORD,mssdk
+# DOMAIN-KEYWORD,polaris
+# DOMAIN-KEYWORD,minigame
