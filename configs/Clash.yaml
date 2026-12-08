@@ -121,7 +121,7 @@ IPCIDR: &IPCIDR {type: http, behavior: ipcidr, interval: 86400, format: yaml, pr
 
 # 策略组
 proxy-groups: 
-  - {name: 'reject', type: select, proxies: [Proxy, DIRECT, 🇭🇰 香港节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇸🇬 新加坡节点], icon: 'https://raw.githubusercontent.com/emby999/wool_scripts/main/icons/apps/Reject.png'}
+  - {name: 'reject', type: select, proxies: [REJECT, Proxy, DIRECT, 🇭🇰 香港节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇸🇬 新加坡节点], icon: 'https://raw.githubusercontent.com/emby999/wool_scripts/main/icons/apps/Reject.png'}
   - {name: Proxy, type: select, proxies: [🇭🇰 香港节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇸🇬 新加坡节点], icon: 'https://raw.githubusercontent.com/emby999/Surge/Master/Conf/icon/Proxy.png'}
   - {name: Apple, type: select, proxies: [DIRECT, Proxy, 🇭🇰 香港节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇸🇬 新加坡节点], icon: 'https://raw.githubusercontent.com/emby999/Surge/Master/Conf/icon/Apple_Arcade.png'}
   - {name: AIGC, type: select, proxies: [Proxy, 🇭🇰 香港节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇸🇬 新加坡节点], icon: 'https://raw.githubusercontent.com/emby999/Surge/Master/Conf/icon/ChatGPT.png'}
