@@ -28,3 +28,6 @@
 #     - RULE-SET,MyAI,AIGC
 # ============================================================
 payload:
+# === 我的规则（custom.txt 合并，勿手动改）===
+  - DOMAIN-SUFFIX,auth.meta.com
+  - DOMAIN-SUFFIX,muse.ai

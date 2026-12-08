@@ -24,3 +24,6 @@
 #   Shadowrocket [Rule] 加一行：
 #   RULE-SET,https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/custom-ai.list,人工智能
 # ============================================================
+# === 我的规则（custom.txt 合并，勿手动改）===
+DOMAIN-SUFFIX,auth.meta.com
+DOMAIN-SUFFIX,muse.ai
