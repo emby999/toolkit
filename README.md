@@ -7,3 +7,4 @@
 - modules/ — 模块 / 插件
 - scripts/ — 脚本
 - boxjs/ — BoxJS 订阅
+- qinglong/ — 青龙面板脚本
