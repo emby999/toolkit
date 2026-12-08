@@ -71,3 +71,13 @@ payload:
 ```
 
 `rules` 里加一行（放靠前位置）：`- RULE-SET,MyAI,AIGC`
+
+## 加新规则集自动接配置
+
+往 `rules/<平台>/` 文件夹加一个新规则集文件，保存后自动同步时：
+
+- 对应平台配置里自动加策略组（组名 = 文件名，图标从奶思图标库按名字匹配，没有就用默认图）
+- 自动加规则引用行，指向你这个集，排在规则最前面
+- `custom-ai` / `custom-direct` / `custom-proxy` / `custom-reject` 走现有组（人工智能 / 直连 / 代理 / 拦截），只加引用不新建组
+- 配置每周同步上游后自动重新注入，不会被覆盖；删掉集文件，下次同步引用和组一起消失
+- 平台文件夹对应配置：loon -> Loon、quantumultx -> QuantumultX、shadowrocket -> Shadowrocket、surge -> Surge、clash -> Clash、egern -> Egern
