@@ -147,87 +147,87 @@ rule-providers:
 
   AIGC:
     <<: *RuleSet
-    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/AIGC.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/AIGC.yaml'
     path: './RuleSet/AIGC.yaml'
 
   Apple:
     <<: *RuleSet
-    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/Apple.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/Apple.yaml'
     path: './RuleSet/Apple.yaml'
 
   Microsoft:
     <<: *RuleSet
-    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/Microsoft.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/Microsoft.yaml'
     path: './RuleSet/Microsoft.yaml'
 
   Telegram:
     <<: *RuleSet
-    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/Telegram.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/Telegram.yaml'
     path: './RuleSet/Telegram.yaml'
 
   Game:
     <<: *RuleSet
-    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/Game.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/Game.yaml'
     path: './RuleSet/Game.yaml'
 
   YouTube:
     <<: *RuleSet
-    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/YouTube.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/YouTube.yaml'
     path: './RuleSet/YouTube.yaml'
 
   Netflix:
     <<: *RuleSet
-    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/Netflix.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/Netflix.yaml'
     path: './RuleSet/Netflix.yaml'
 
   Disney+:
     <<: *RuleSet
-    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/Disney.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/Disney.yaml'
     path: './RuleSet/Disney+.yaml'
 
   Spotify:
     <<: *RuleSet
-    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/Spotify.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/Spotify.yaml'
     path: './RuleSet/Spotify.yaml'
 
   TikTok:
     <<: *RuleSet
-    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/TikTok.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/TikTok.yaml'
     path: './RuleSet/TikTok.yaml'
 
   BiliBili:
     <<: *RuleSet
-    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/BiliBili.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/BiliBili.yaml'
     path: './RuleSet/BiliBili.yaml'
 
   ChinaMedia:
     <<: *RuleSet
-    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/ChinaMedia.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/ChinaMedia.yaml'
     path: './RuleSet/ChinaMedia.yaml'
 
   GlobalMedia:
     <<: *RuleSet
-    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/GlobalMedia.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/GlobalMedia.yaml'
     path: './RuleSet/GlobalMedia.yaml'
 
   Proxy:
     <<: *RuleSet
-    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/Proxy.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/Proxy.yaml'
     path: './RuleSet/Proxy.yaml'
 
   China:
     <<: *Domain
-    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/China.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/China.yaml'
     path: './RuleSet/China.yaml'
 
   LAN:
     <<: *RuleSet
-    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/LAN.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/LAN.yaml'
     path: './RuleSet/LAN.yaml'
 
   ChinaCIDR:
     <<: *IPCIDR
-    url: 'https://raw.githubusercontent.com/emby999/Clash/Master/Rules/ChinaCIDR.yaml'
+    url: 'https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/ChinaCIDR.yaml'
     path: './RuleSet/ChinaCIDR.yaml'
 
 # 分流规则指向

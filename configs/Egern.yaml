@@ -715,123 +715,123 @@ rules:
     disabled: false
 - rule_set:
     name: AI分流合集
-    match: https://github.com/emby999/wool_scripts/raw/main/Loon/rule/AI.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/AI.list
     policy: 人工智能
     disabled: false
 - rule_set:
     name: 抖音IP
-    match: https://github.com/emby999/wool_scripts/raw/main/Loon/rule/Douyin.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/Douyin.list
     policy: 大陆抖音
     disabled: false
 - rule_set:
     name: 小红书IP
-    match: https://github.com/emby999/wool_scripts/raw/main/Loon/rule/RedBook.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/RedBook.list
     policy: 狮城节点
     disabled: false
 - rule_set:
     name: 快手IP
-    match: https://github.com/emby999/wool_scripts/raw/main/Loon/rule/KuaiShou.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/KuaiShou.list
     policy: 狮城节点
     disabled: false
 - rule_set:
-    match: https://github.com/blackmatrix7/ios_rule_script/raw/master/rule/Loon/WeChat/WeChat.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/WeChat.list
     policy: 微信消息
     disabled: false
 - rule_set:
-    match: https://github.com/blackmatrix7/ios_rule_script/raw/master/rule/Loon/Weibo/Weibo.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/Weibo.list
     policy: 微博服务
     disabled: false
 - rule_set:
-    match: https://github.com/blackmatrix7/ios_rule_script/raw/master/rule/Loon/BiliBili/BiliBili.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/BiliBili.list
     policy: 香港节点
     disabled: false
 - rule_set:
-    match: https://github.com/emby999/wool_scripts/raw/main/Loon/rule/Soul.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/Soul.list
     policy: 台湾节点
     disabled: false
 - rule_set:
-    match: https://github.com/blackmatrix7/ios_rule_script/raw/master/rule/Loon/TikTok/TikTok.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/TikTok.list
     policy: 海外抖音
     disabled: false
 - rule_set:
-    match: https://github.com/blackmatrix7/ios_rule_script/raw/master/rule/Loon/Telegram/Telegram.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/Telegram.list
     policy: 电报消息
     disabled: false
 - rule_set:
-    match: https://github.com/blackmatrix7/ios_rule_script/raw/master/rule/Loon/TestFlight/TestFlight.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/TestFlight.list
     policy: 苹果服务
     disabled: false
 - rule_set:
     name: Apple合集
-    match: https://github.com/emby999/wool_scripts/raw/main/Loon/rule/AppleAll.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/AppleAll.list
     policy: 苹果服务
     disabled: false
 - rule_set:
-    match: https://github.com/blackmatrix7/ios_rule_script/raw/master/rule/Loon/Spotify/Spotify.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/Spotify.list
     policy: 狮城节点
     disabled: false
 - rule_set:
     name: Twitter
-    match: https://github.com/emby999/wool_scripts/raw/main/Loon/rule/Twitter.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/Twitter.list
     policy: 美国节点
     disabled: false
 - rule_set:
-    match: https://github.com/blackmatrix7/ios_rule_script/raw/master/rule/Loon/YouTube/YouTube.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/YouTube.list
     policy: 油管视频
     disabled: false
 - rule_set:
-    match: https://github.com/blackmatrix7/ios_rule_script/raw/master/rule/Loon/GoogleVoice/GoogleVoice.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/GoogleVoice.list
     policy: 美国节点
     disabled: false
 - rule_set:
-    match: https://github.com/blackmatrix7/ios_rule_script/raw/master/rule/Loon/Google/Google.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/Google.list
     policy: 谷歌服务
     disabled: false
 - rule_set:
     name: Facebook
-    match: https://github.com/emby999/wool_scripts/raw/main/Loon/rule/Facebook.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/Facebook.list
     policy: 香港节点
     disabled: false
 - rule_set:
-    match: https://github.com/blackmatrix7/ios_rule_script/raw/master/rule/Loon/Line/Line.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/Line.list
     policy: 香港节点
     disabled: false
 - rule_set:
-    match: https://github.com/blackmatrix7/ios_rule_script/raw/master/rule/Loon/KakaoTalk/KakaoTalk.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/KakaoTalk.list
     policy: 台湾节点
     disabled: false
 - rule_set:
-    match: https://github.com/emby999/wool_scripts/raw/main/Loon/rule/Talkatone.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/Talkatone.list
     policy: 美国自建
     disabled: false
 - rule_set:
     name: LinkedIn
-    match: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/LinkedIn/LinkedIn.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/LinkedIn.list
     policy: 美国节点
     disabled: false
 - rule_set:
     name: GitHub
-    match: https://github.com/blackmatrix7/ios_rule_script/raw/master/rule/Loon/GitHub/GitHub.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/GitHub.list
     policy: 兜底策略
     disabled: false
 - rule_set:
     name: 欧易分流
-    match: https://github.com/emby999/wool_scripts/raw/main/Loon/rule/OKX.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/OKX.list
     policy: 美国节点
     disabled: false
 - rule_set:
     name: 币安分流
-    match: https://github.com/emby999/wool_scripts/raw/main/Loon/rule/Binance.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/Binance.list
     policy: 美国节点
     disabled: false
 - rule_set:
     name: LAN
-    match: https://raw.githubusercontent.com/emby999/wool_scripts/main/Loon/rule/LAN.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/LAN.list
     policy: 大陆网址
     disabled: false
 - rule_set:
     name: GeoIP_CN
-    match: https://raw.githubusercontent.com/emby999/wool_scripts/main/Loon/rule/GeoIP_CN.list
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/GeoIP_CN.list
     policy: 大陆网址
     disabled: false
 - default:
