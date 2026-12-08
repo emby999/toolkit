@@ -52,6 +52,13 @@ jobs:
               txt = re.sub(r'(tag=[^,@\n]*)@[A-Za-z0-9_\-]+', r'\1', txt)
               txt = txt.replace('raw.githubusercontent.com/Rabbit-Spec/Surge', 'raw.githubusercontent.com/emby999/Surge')
               txt = txt.replace('icons/apps/spotify.png', 'icons/apps/Spotify_01.png')
+              txt = txt.replace('https://geodata.kelee.one/Country-Masaiki.mmdb',
+                                'https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/country.mmdb')
+              txt = txt.replace('https://geodata.kelee.one/GeoLite2-ASN-P3TERX.mmdb',
+                                'https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb')
+              txt = txt.replace('https://gitlab.com/sub-store/Sub-Store/-/releases/permalink/latest/downloads/sub-store-parser.loon.min.js',
+                                'https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-parser.loon.min.js')
+              txt = re.sub(r'^- url: http://script\.hub/.*\n  enabled:.*\n', '', txt, flags=re.M)
               txt = txt.replace('我的机场', '我的订阅')
               txt = txt.replace('机场的订阅地址', '订阅地址')
               if path.endswith('QuantumultX.conf'):
