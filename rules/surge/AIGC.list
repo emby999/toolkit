@@ -432,3 +432,5 @@ IP-CIDR,24.199.123.28/32,no-resolve
 IP-CIDR,64.23.132.171/32,no-resolve
 IP-CIDR6,2604:F20::/32,no-resolve
 IP-CIDR6,2607:6BC0::/32,no-resolve
+# === 我的规则（custom.txt 合并，勿手动改）===
+DOMAIN-SUFFIX,auth.meta.com

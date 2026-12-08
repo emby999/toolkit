@@ -158,3 +158,5 @@ DOMAIN-SUFFIX, hf.space
 
 # Cerebras
 DOMAIN-SUFFIX, cerebras.ai
+# === 我的规则（custom.txt 合并，勿手动改）===
+DOMAIN-SUFFIX,auth.meta.com
