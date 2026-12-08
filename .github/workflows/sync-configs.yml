@@ -26,7 +26,7 @@ jobs:
 
           def stamp_time(txt):
               # 更新时间 / UPDATED / #!date headers -> this sync's time (CST)
-              return re.sub(r'((?:更新时间|UPDATED|#!date)\s*[:：=]\s*)\d{4}[-.]\d{2}[-.]\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2})?)?',
+              return re.sub(r'((?:更新时间|UPDATED|Update time|#!date)\s*[:：=]\s*)\d{4}[-.]\d{2}[-.]\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2})?)?',
                             r'\g<1>' + NOW_CST, txt)
 
           SOURCES = {
@@ -71,7 +71,7 @@ jobs:
               out = []
               for line in txt.split('\n'):
                   s = line.strip()
-                  if s.startswith(('#!homepage', '#!icon', '#!raw-url')):
+                  if s.startswith(('#!homepage', '#!icon', '#!raw-url', '#Homepage', '#License')):
                       continue
                   if s.startswith(('#', '//', ';')) and any(b in line for b in BANNED):
                       continue
@@ -358,6 +358,59 @@ jobs:
                   f.write(content)
           print('mirrored files:', len(done))
 
+          # 2b. extra recommended sets: Loyalsoldier (Clash) + AWAvenue ads (light)
+          EXTRA = {
+              'rules/clash/Loyalsoldier-Direct.yaml': 'https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/direct.txt',
+              'rules/clash/Loyalsoldier-Proxy.yaml': 'https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt',
+              'rules/clash/Loyalsoldier-Reject.yaml': 'https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/reject.txt',
+              'rules/clash/AWAvenue.yaml': 'https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash-Only.Ads.yaml',
+              'rules/quantumultx/AWAvenue.list': 'https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-QuantumultX-Only.Ads.list',
+              'rules/surge/AWAvenue.list': 'https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list',
+              'rules/loon/AWAvenue.list': 'https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list',
+              'rules/shadowrocket/AWAvenue.list': 'https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list',
+          }
+          for local, url in sorted(EXTRA.items()):
+              try:
+                  content = clean_rules(fetch(url))
+              except Exception as e:
+                  print('WARN extra fetch failed, keep existing copy:', url, e)
+                  continue
+              os.makedirs(os.path.dirname(local), exist_ok=True)
+              with open(local, 'w', encoding='utf-8') as f:
+                  f.write(content)
+          print('extra sets:', len(EXTRA))
+
+          def wire_extra(configs):
+              # reference the extra sets in each config (re-applied every sync)
+              aw = '秋风广告拦截'
+              qx = configs['configs/QuantumultX.conf']
+              configs['configs/QuantumultX.conf'] = insert_after(qx, '[filter_remote]',
+                  [RAW + 'rules/quantumultx/AWAvenue.list, tag=' + aw + ', force-policy=reject, update-interval=86400, opt-parser=true, enabled=true'])
+              loon = configs['configs/Loon.conf']
+              configs['configs/Loon.conf'] = insert_after(loon, '[Remote Rule]',
+                  [RAW + 'rules/loon/AWAvenue.list, policy=REJECT, tag=' + aw + ', enabled=true'])
+              surge = configs['configs/Surge.conf']
+              configs['configs/Surge.conf'] = insert_after(surge, '[Rule]',
+                  ['RULE-SET,' + RAW + 'rules/surge/AWAvenue.list,REJECT'])
+              sr = configs['configs/Shadowrocket.conf']
+              configs['configs/Shadowrocket.conf'] = insert_after(sr, '[Rule]',
+                  ['RULE-SET,' + RAW + 'rules/shadowrocket/AWAvenue.list,REJECT'])
+              clash = configs['configs/Clash.yaml']
+              providers = []
+              for name in ['AWAvenue', 'Loyalsoldier-Direct', 'Loyalsoldier-Proxy', 'Loyalsoldier-Reject']:
+                  providers += ['', '  ' + name + ':', '    <<: *Domain',
+                                "    url: '" + RAW + 'rules/clash/' + name + ".yaml'",
+                                "    path: './RuleSet/" + name + ".yaml'"]
+              clash = insert_after(clash, 'rule-providers:', providers)
+              clash = clash.replace(' - RULE-SET,LAN,DIRECT\n',
+                  ' - RULE-SET,LAN,DIRECT\n - RULE-SET,AWAvenue,REJECT\n - RULE-SET,Loyalsoldier-Reject,REJECT\n', 1)
+              clash = clash.replace(' - RULE-SET,China,DIRECT\n',
+                  ' - RULE-SET,Loyalsoldier-Proxy,Proxy\n - RULE-SET,China,DIRECT\n', 1)
+              clash = clash.replace(' - GEOIP,CN,DIRECT\n',
+                  ' - RULE-SET,Loyalsoldier-Direct,DIRECT\n - GEOIP,CN,DIRECT\n', 1)
+              configs['configs/Clash.yaml'] = clash
+              return configs
+
           def merge_user_sets(rules):
               # user-added sets named custom-ai/custom-direct/custom-proxy/custom-reject
               # in a platform folder also receive custom.txt rules of that policy
@@ -408,7 +461,8 @@ jobs:
           for path in configs:
               for url, local in url_to_local.items():
                   configs[path] = configs[path].replace(url, RAW + local)
-          configs = wire_user_sets(configs, set(url_to_local.values()))
+          configs = wire_extra(configs)
+          configs = wire_user_sets(configs, set(url_to_local.values()) | set(EXTRA.keys()))
           for path, txt in configs.items():
               os.makedirs(os.path.dirname(path), exist_ok=True)
               with open(path, 'w', encoding='utf-8') as f:
