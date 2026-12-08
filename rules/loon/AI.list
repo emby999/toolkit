@@ -1,8 +1,5 @@
 #!name=AI分流合集
 #!desc=仅收录国内直连不可用、需走代理节点的 AI 服务
-#!homepage=https://github.com/emby999/wool_scripts
-#!icon=https://raw.githubusercontent.com/emby999/wool_scripts/main/icons/author/NaiSi_01.png
-#!raw-url=https://github.com/emby999/wool_scripts/raw/main/Loon/rule/AI.list
 #!date=2026-11-28 02:10:00
 #############################################
 # 收录标准：国内直连无法正常使用（GFW / 官方不支持大陆）才进本列表。

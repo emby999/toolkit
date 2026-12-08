@@ -1,8 +1,5 @@
 #!name=Apple系统更新分流
 #!desc=若要屏蔽Apple系统更新规则选择reject
-#!homepage=https://github.com/emby999/wool_scripts
-#!icon=https://raw.githubusercontent.com/emby999/wool_scripts/main/icons/author/NaiSi_01.png
-#!raw-url=https://github.com/emby999/wool_scripts/raw/main/Loon/rule/apple_update.list
 #!update=2024-06-01 23:15:00
 #############################################
 
