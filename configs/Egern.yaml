@@ -1,7 +1,7 @@
 # Egern自用配置
 # 注意事项: 以下内容中，带“#”开头的行都是注释，去掉注释符号该行才有效
 # 文件地址：https://raw.githubusercontent.com/emby999/wool_scripts/main/Egern/config/Egern_iOS.yaml
-# 更新时间: 2026-12-08 18:04:56
+# 更新时间: 2026-12-08 23:26:14
 
 ipv6: true
 vif_only: true
