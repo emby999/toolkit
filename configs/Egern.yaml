@@ -240,6 +240,11 @@ policy_groups:
     icon: https://raw.githubusercontent.com/emby999/wool_scripts/main/icons/apps/SubStore.png
     hidden: false
 rules:
+- rule_set:
+    name: reject
+    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/reject.list
+    policy: REJECT
+    disabled: false
 - domain_suffix:
     match: boxjs.com
     policy: 兜底策略
