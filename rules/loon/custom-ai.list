@@ -7,3 +7,6 @@
 # DOMAIN,api.example-ai.com
 # 在 App 配置里引用一次才生效，地址：
 # https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/custom-ai.list
+# === 我的规则（custom.txt 合并，勿手动改）===
+DOMAIN-SUFFIX,auth.meta.com
+DOMAIN-SUFFIX,muse.ai

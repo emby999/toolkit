@@ -8,3 +8,6 @@ payload:
   # - DOMAIN,api.example-ai.com
 # 在 Clash 配置的 rule-providers 里引用一次才生效，地址：
 # https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/custom-ai.yaml
+# === 我的规则（custom.txt 合并，勿手动改）===
+  - DOMAIN-SUFFIX,auth.meta.com
+  - DOMAIN-SUFFIX,muse.ai
