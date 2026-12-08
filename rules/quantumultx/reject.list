@@ -1,0 +1,58 @@
+# 穿山甲 / 巨量广告联盟（宝箱、激励、开屏主要走这套）
+host-keyword, pangolin-sdk-toutiao, reject
+host-keyword, pglstatp-toutiao, reject
+host-keyword, pangolin.snssdk.com, reject
+host-suffix, gromore.com, reject
+host-keyword, -ad-sign.byteimg.com, reject
+host-keyword, asiad.byteactivity, reject
+
+# 字节广告接口
+host, ad.zijieapi.com, reject
+host-keyword, ads3-normal, reject
+host-keyword, ads5-normal, reject
+host, ad.toutiao.com, reject
+host, dsp.toutiao.com, reject
+host, nativeapp.toutiao.com, reject
+host, partner.toutiao.com, reject
+host, track.toutiao.com, reject
+host, dm.toutiao.com, reject
+host, is.snssdk.com, reject
+host, ib.snssdk.com, reject
+host, ic.snssdk.com, reject
+
+# 广告统计 / 埋点（可加，偏激进）
+host-suffix, ctobsnssdk.com, reject
+host, extlog.snssdk.com, reject
+host, xlog.snssdk.com, reject
+host, sdfp.snssdk.com, reject
+host, temai.snssdk.com, reject
+host, applog.zijieapi.com, reject
+host, dm.pstatp.com, reject
+host, lf-event-manager.oceanengine.com, reject
+
+# 穿山甲全家（用 pangolin 一个关键词替代原来的 pangolin-sdk-toutiao）
+host-keyword, pangolin, reject
+host-suffix, pangle.io, reject
+host-suffix, sgsnssdk.com, reject
+host, zlink.ugsdk.cn, reject
+
+# 广告素材签名 / 品牌广告
+host-keyword, ad-sign, reject
+host-keyword, -adbrand, reject
+host-keyword, -ttam-, reject
+
+# 字节广告 API 与埋点子域
+host, i.snssdk.com, reject
+host, i-lq.snssdk.com, reject
+host, is-lq.snssdk.com, reject
+host, mon.toutiaocloud.com, reject
+host, mon.toutiaocloud.net, reject
+host, analytics.oceanengine.com, reject
+host, adshare.toutiao.com, reject
+host, log.snssdk.com, reject
+
+# 激进项（先注释掉，有问题再逐条打开）
+# host-keyword, tnc3-, reject
+# host-keyword, mssdk, reject
+# host-keyword, polaris, reject
+# host-keyword, minigame, reject
