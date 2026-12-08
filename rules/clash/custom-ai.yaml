@@ -1,13 +1,30 @@
-# 我的 AI 规则集（例子，Clash 格式）
-# 放法：rules/clash/ 文件夹，命名 custom-ai.yaml / custom-direct.yaml /
-# custom-proxy.yaml / custom-reject.yaml
-# custom.txt 里对应策略的规则会自动合并到 payload 下面，同步不覆盖、不重复
-# 自己也可以直接往 payload 下面加规则，一行一条：
+# ============================================================
+# 我的 AI 规则集（例子）
+# 格式：Clash / Mihomo
+# 位置：rules/clash/ 文件夹
+#
+# 命名规则（同步靠文件名认策略）：
+#   custom-ai.yaml     -> AI 规则，txt 里策略组写「人工智能」的自动合并进来
+#   custom-direct.yaml -> 直连规则，txt 里策略组写「DIRECT」的自动合并进来
+#   custom-proxy.yaml  -> 代理规则，txt 里策略组写「PROXY」的自动合并进来
+#   custom-reject.yaml -> 拦截规则，txt 里策略组写「REJECT」的自动合并进来
+#
+# 自己加规则：往 payload 下面写，一行一条，例如：
+#   - DOMAIN-SUFFIX,example-ai.com
+#   - DOMAIN,api.example-ai.com
+#   - DOMAIN-KEYWORD,exampleai
+#   - IP-CIDR,1.2.3.0/24
+# 同步不会删、不会覆盖你写的内容；txt 合并进来的在文件最下面，带标记行，不要手动改那段。
+#
+# 生效方法：在 Clash 配置里引用一次，之后内容自动更新。
+#   rule-providers 里加：
+#     MyAI:
+#       type: http
+#       behavior: classical
+#       url: 'https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/custom-ai.yaml'
+#       path: './RuleSet/MyAI.yaml'
+#       interval: 86400
+#   rules 里加一行（放在靠前位置）：
+#     - RULE-SET,MyAI,AIGC
+# ============================================================
 payload:
-  # - DOMAIN-SUFFIX,example-ai.com
-  # - DOMAIN,api.example-ai.com
-# 在 Clash 配置的 rule-providers 里引用一次才生效，地址：
-# https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/custom-ai.yaml
-# === 我的规则（custom.txt 合并，勿手动改）===
-  - DOMAIN-SUFFIX,auth.meta.com
-  - DOMAIN-SUFFIX,muse.ai
