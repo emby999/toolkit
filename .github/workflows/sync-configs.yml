@@ -209,10 +209,51 @@ jobs:
                   f.write(content)
           print('mirrored files:', len(done))
 
+          def merge_user_sets(rules):
+              # user-added sets named custom-ai/custom-direct/custom-proxy/custom-reject
+              # in a platform folder also receive custom.txt rules of that policy
+              pol_of = {'ai': '人工智能', 'direct': 'DIRECT', 'proxy': 'PROXY', 'reject': 'REJECT'}
+              fmt_of = {'loon': 'list', 'surge': 'list', 'shadowrocket': 'list',
+                        'quantumultx': 'qx', 'clash': 'clash'}
+              by_policy = {}
+              for typ, val, pol in rules:
+                  by_policy.setdefault(pol, []).append((typ, val))
+              for plat, fmt in fmt_of.items():
+                  folder = 'rules/' + plat
+                  if not os.path.isdir(folder):
+                      continue
+                  for fn in sorted(os.listdir(folder)):
+                      m = re.match(r'custom-(ai|direct|proxy|reject)\.(list|yaml)$', fn)
+                      if not m:
+                          continue
+                      items = by_policy.get(pol_of[m.group(1)], [])
+                      if not items:
+                          continue
+                      path = folder + '/' + fn
+                      content = open(path, encoding='utf-8').read()
+                      have = existing_values(content)
+                      add = []
+                      for typ, val in items:
+                          if val in have:
+                              continue
+                          f = 'qx:' + fn.rsplit('.', 1)[0] if fmt == 'qx' else fmt
+                          line = render_merge(f, typ, val)
+                          if line:
+                              add.append(line)
+                      if add:
+                          if content and not content.endswith('\n'):
+                              content += '\n'
+                          content += '# === 我的规则（custom.txt 合并，勿手动改）===\n'
+                          content += '\n'.join(add) + '\n'
+                          with open(path, 'w', encoding='utf-8') as fh:
+                              fh.write(content)
+                      print('merged into user set', path, 'added', len(add), 'of', len(items))
+
           # 3. merge custom.txt rules into the rule set files
           custom = load_custom()
           print('custom rules:', len(custom))
           merge_custom(custom)
+          merge_user_sets(custom)
 
           # 4. rewrite rule-set URLs to toolkit and write configs (configs stay clean)
           for path, txt in configs.items():
