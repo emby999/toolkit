@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch, clean and inject custom rules
+      - name: Fetch, clean, mirror rule sets and inject custom rules
         run: |
           python3 <<'PY'
           import urllib.request, re, os
@@ -29,8 +29,16 @@ jobs:
               'configs/Surge.conf': 'https://raw.githubusercontent.com/emby999/Surge/Master/Conf/Spec/Surge.conf',
               'configs/Clash.yaml': 'https://raw.githubusercontent.com/emby999/Clash/Master/Yaml/Clash_Max.yaml',
           }
+          RAW = 'https://raw.githubusercontent.com/emby999/toolkit/main/'
+          BANNED = ['奶思', 'fmz200', '有喵', '深巷', 'Rabbit-Spec', 'blackmatrix7',
+                    't.me', '交流群', '推广', '打赏', '赞助', '频道', '机场', '作者']
 
-          def clean(path, txt):
+          def fetch(url):
+              req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  return r.read().decode('utf-8', 'replace')
+
+          def clean_config(path, txt):
               for suf in ['@奶思', '@bm7', '@fmz200']:
                   txt = txt.replace(suf, '')
               txt = txt.replace('raw.githubusercontent.com/Rabbit-Spec/Surge', 'raw.githubusercontent.com/emby999/Surge')
@@ -41,6 +49,28 @@ jobs:
               if path.endswith('Surge.conf'):
                   txt = re.sub(r'^# > 配置作者：.*\n', '', txt, flags=re.M)
               return txt
+
+          def clean_rules(txt):
+              out = []
+              for line in txt.split('\n'):
+                  s = line.strip()
+                  if s.startswith(('#', '//', ';')) and any(b in line for b in BANNED):
+                      continue
+                  out.append(line)
+              return '\n'.join(out)
+
+          def map_url(url):
+              m = re.match(r'https://(?:github\.com/emby999/wool_scripts/raw|raw\.githubusercontent\.com/emby999/wool_scripts)/main/Loon/rule/([^/]+\.list)$', url)
+              if m: return 'rules/loon/' + m.group(1)
+              m = re.match(r'https://(?:github\.com/emby999/wool_scripts/raw|raw\.githubusercontent\.com/emby999/wool_scripts)/main/QuantumultX/filter/([^/]+\.list)$', url)
+              if m: return 'rules/quantumultx/' + m.group(1)
+              m = re.match(r'https://raw\.githubusercontent\.com/emby999/Surge/Master/Rules/([^/]+\.list)$', url)
+              if m: return 'rules/surge/' + m.group(1)
+              m = re.match(r'https://raw\.githubusercontent\.com/emby999/Clash/Master/Rules/([^/]+\.yaml)$', url)
+              if m: return 'rules/clash/' + m.group(1)
+              m = re.match(r'https://(?:github\.com/blackmatrix7/ios_rule_script/raw|raw\.githubusercontent\.com/blackmatrix7/ios_rule_script)/master/rule/(Loon|QuantumultX|Shadowrocket)/[^/]+/([^/]+\.list)$', url)
+              if m: return 'rules/' + m.group(1).lower() + '/' + m.group(2)
+              return None
 
           def load_custom():
               rules = []
@@ -98,12 +128,43 @@ jobs:
               print('WARN anchor not found:', path)
               return txt
 
+          # 1. fetch + clean configs
+          configs = {}
+          for path, url in SOURCES.items():
+              configs[path] = clean_config(path, fetch(url))
+              print('fetched', path)
+
+          # 2. mirror every rule set the configs reference into rules/
+          url_to_local = {}
+          for txt in configs.values():
+              for url in re.findall(r'https://[^ ,"\']+\.(?:list|yaml)', txt):
+                  local = map_url(url)
+                  if local:
+                      url_to_local[url] = local
+          print('rule sets to mirror:', len(url_to_local))
+          done = {}
+          for url, local in sorted(url_to_local.items()):
+              if local in done:
+                  if done[local] != url:
+                      print('WARN name collision, keep first:', local, done[local], url)
+                  continue
+              done[local] = url
+              try:
+                  content = clean_rules(fetch(url))
+              except Exception as e:
+                  print('WARN fetch failed, keep existing copy:', url, e)
+                  continue
+              os.makedirs(os.path.dirname(local), exist_ok=True)
+              with open(local, 'w', encoding='utf-8') as f:
+                  f.write(content)
+          print('mirrored files:', len(done))
+
+          # 3. rewrite rule-set URLs to toolkit, inject custom rules, write configs
           custom = load_custom()
           print('custom rules:', len(custom))
-          for path, url in SOURCES.items():
-              with urllib.request.urlopen(url, timeout=60) as r:
-                  txt = r.read().decode('utf-8')
-              txt = clean(path, txt)
+          for path, txt in configs.items():
+              for url, local in url_to_local.items():
+                  txt = txt.replace(url, RAW + local)
               txt = inject(path, txt, custom)
               os.makedirs(os.path.dirname(path), exist_ok=True)
               with open(path, 'w', encoding='utf-8') as f:
@@ -114,10 +175,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add configs/
+          git add configs/ rules/
           if git diff --cached --quiet; then
             echo "no changes"
           else
-            git commit -m "sync configs from upstream forks"
+            git commit -m "sync configs and rule sets from upstream forks"
             git push
           fi
