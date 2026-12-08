@@ -6,3 +6,6 @@
 # 例：DOMAIN-SUFFIX,newsite.ai,人工智能
 # 例：DOMAIN-SUFFIX,example.cn,DIRECT
 # 例：DOMAIN-SUFFIX,example.com,PROXY
+
+DOMAIN-SUFFIX,auth.meta.com,人工智能
+host-suffix, muse.ai, 人工智能
