@@ -145,6 +145,26 @@ proxy-groups:
 # 订阅规则
 rule-providers:
 
+  AWAvenue:
+    <<: *Domain
+    url: 'https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/AWAvenue.yaml'
+    path: './RuleSet/AWAvenue.yaml'
+
+  Loyalsoldier-Direct:
+    <<: *Domain
+    url: 'https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/Loyalsoldier-Direct.yaml'
+    path: './RuleSet/Loyalsoldier-Direct.yaml'
+
+  Loyalsoldier-Proxy:
+    <<: *Domain
+    url: 'https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/Loyalsoldier-Proxy.yaml'
+    path: './RuleSet/Loyalsoldier-Proxy.yaml'
+
+  Loyalsoldier-Reject:
+    <<: *Domain
+    url: 'https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/Loyalsoldier-Reject.yaml'
+    path: './RuleSet/Loyalsoldier-Reject.yaml'
+
   AIGC:
     <<: *RuleSet
     url: 'https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/AIGC.yaml'
@@ -234,6 +254,8 @@ rule-providers:
 rules:
 # > 局域网地址
  - RULE-SET,LAN,DIRECT
+ - RULE-SET,AWAvenue,REJECT
+ - RULE-SET,Loyalsoldier-Reject,REJECT
 # > 智能助理
  - RULE-SET,AIGC,AIGC
 # > 苹果服务
@@ -256,10 +278,12 @@ rules:
 # > Proxy
  - RULE-SET,Proxy,Proxy
 # > China
+ - RULE-SET,Loyalsoldier-Proxy,Proxy
  - RULE-SET,China,DIRECT
 # > ChinaCIDR
  - RULE-SET,ChinaCIDR,DIRECT
 # > GEOIP
+ - RULE-SET,Loyalsoldier-Direct,DIRECT
  - GEOIP,CN,DIRECT
 # > 兜底规则
  - MATCH,Proxy
