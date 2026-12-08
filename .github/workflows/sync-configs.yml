@@ -41,6 +41,7 @@ jobs:
           def clean_config(path, txt):
               for suf in ['@奶思', '@bm7', '@fmz200']:
                   txt = txt.replace(suf, '')
+              txt = re.sub(r'(tag=[^,@\n]*)@[A-Za-z0-9_\-]+', r'\1', txt)
               txt = txt.replace('raw.githubusercontent.com/Rabbit-Spec/Surge', 'raw.githubusercontent.com/emby999/Surge')
               txt = txt.replace('我的机场', '我的订阅')
               txt = txt.replace('机场的订阅地址', '订阅地址')
