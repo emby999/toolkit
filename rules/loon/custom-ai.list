@@ -1,0 +1,9 @@
+# 我的 AI 规则集（例子，Loon / Surge / Shadowrocket 通用格式）
+# 放法：rules/loon/、rules/surge/、rules/shadowrocket/ 文件夹里同名文件都行
+# 命名：custom-ai（AI）/ custom-direct（直连）/ custom-proxy（代理）/ custom-reject（拦截）
+# custom.txt 里对应策略的规则会自动合并到这个文件下面，同步不覆盖、不重复
+# 自己也可以直接往这个文件里加规则，一行一条：
+# DOMAIN-SUFFIX,example-ai.com
+# DOMAIN,api.example-ai.com
+# 在 App 配置里引用一次才生效，地址：
+# https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/custom-ai.list
