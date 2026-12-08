@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch, clean, mirror rule sets and inject custom rules
+      - name: Fetch, clean, mirror rule sets and merge custom rules
         run: |
           python3 <<'PY'
           import urllib.request, re, os
@@ -54,6 +54,8 @@ jobs:
               out = []
               for line in txt.split('\n'):
                   s = line.strip()
+                  if s.startswith(('#!homepage', '#!icon', '#!raw-url')):
+                      continue
                   if s.startswith(('#', '//', ';')) and any(b in line for b in BANNED):
                       continue
                   out.append(line)
@@ -84,49 +86,80 @@ jobs:
                           rules.append(parts)
               return rules
 
-          MARK = '# === 我的规则（rules/custom.txt 同步注入，勿手动改）==='
+          # policy -> [(rule set file, format)] ; format: list / qx:China / qx:Global / clash / clash-domain
+          MERGE_TARGETS = {
+              '人工智能': [('rules/loon/AI.list', 'list'),
+                           ('rules/surge/AIGC.list', 'list'),
+                           ('rules/clash/AIGC.yaml', 'clash')],
+              'DIRECT': [('rules/loon/GeoIP_CN.list', 'list'),
+                         ('rules/surge/China.list', 'list'),
+                         ('rules/quantumultx/China.list', 'qx:China'),
+                         ('rules/clash/China.yaml', 'clash-domain')],
+              'PROXY': [('rules/quantumultx/Global.list', 'qx:Global'),
+                        ('rules/surge/Proxy.list', 'list'),
+                        ('rules/clash/Proxy.yaml', 'clash')],
+          }
 
-          def render(path, rules):
-              name = os.path.basename(path)
-              out = [MARK]
+          def existing_values(content):
+              vals = set()
+              for line in content.split('\n'):
+                  s = line.strip().strip('- ').strip('\'"')
+                  if s.startswith('+.'):
+                      s = s[2:]
+                  parts = [p.strip() for p in s.split(',')]
+                  if len(parts) >= 2:
+                      vals.add(parts[1])
+                  elif parts and '.' in parts[0]:
+                      vals.add(parts[0])
+              return vals
+
+          def render_merge(fmt, typ, val):
+              if fmt == 'list':
+                  return f'{typ},{val}'
+              if fmt.startswith('qx:'):
+                  t = {'DOMAIN': 'HOST', 'DOMAIN-SUFFIX': 'HOST-SUFFIX',
+                       'DOMAIN-KEYWORD': 'HOST-KEYWORD', 'IP-CIDR': 'IP-CIDR'}[typ]
+                  return f'{t},{val},{fmt[3:]}'
+              if fmt == 'clash':
+                  return f'  - {typ},{val}'
+              if fmt == 'clash-domain':
+                  if typ == 'DOMAIN-SUFFIX':
+                      return f"  - '+.{val}'"
+                  if typ == 'DOMAIN':
+                      return f"  - '{val}'"
+                  return None
+              return None
+
+          def merge_custom(rules):
+              by_policy = {}
               for typ, val, pol in rules:
-                  if name == 'QuantumultX.conf':
-                      t = {'DOMAIN': 'host', 'DOMAIN-SUFFIX': 'host-suffix', 'DOMAIN-KEYWORD': 'host-keyword', 'IP-CIDR': 'ip-cidr'}[typ]
-                      p = {'DIRECT': 'direct', 'REJECT': 'reject', 'PROXY': 'proxy'}.get(pol, pol)
-                      out.append(f'{t}, {val}, {p}')
-                  elif name == 'Loon.conf':
-                      p = {'PROXY': '兜底策略'}.get(pol, pol)
-                      out.append(f'{typ},{val},{p}')
-                  elif name == 'Shadowrocket.conf':
-                      out.append(f'{typ},{val},{pol}')
-                  elif name == 'Surge.conf':
-                      p = {'PROXY': '✈️ 节点选择', '人工智能': '📟 智能助理'}.get(pol, pol)
-                      out.append(f'{typ},{val},{p}')
-                  elif name == 'Clash.yaml':
-                      p = {'PROXY': 'Proxy', '人工智能': 'AIGC'}.get(pol, pol)
-                      out.append(f'  - {typ},{val},{p}')
-                  elif name == 'Egern.yaml':
-                      t = {'DOMAIN': 'domain', 'DOMAIN-SUFFIX': 'domain_suffix', 'DOMAIN-KEYWORD': 'domain_keyword', 'IP-CIDR': 'ip_cidr'}[typ]
-                      p = {'PROXY': '兜底策略'}.get(pol, pol)
-                      out.append(f'- {t}:')
-                      out.append(f'    match: {val}')
-                      out.append(f'    policy: {p}')
-                      out.append('    disabled: false')
-              return out
-
-          def inject(path, txt, rules):
-              if not rules:
-                  return txt
-              anchor = {'QuantumultX.conf': '[filter_local]', 'Loon.conf': '[Rule]',
-                        'Shadowrocket.conf': '[Rule]', 'Surge.conf': '[Rule]',
-                        'Clash.yaml': 'rules:', 'Egern.yaml': 'rules:'}[os.path.basename(path)]
-              lines = txt.split('\n')
-              for i, line in enumerate(lines):
-                  if line.strip() == anchor:
-                      lines[i+1:i+1] = render(path, rules)
-                      return '\n'.join(lines)
-              print('WARN anchor not found:', path)
-              return txt
+                  by_policy.setdefault(pol, []).append((typ, val))
+              for pol, items in by_policy.items():
+                  targets = MERGE_TARGETS.get(pol)
+                  if not targets:
+                      print('WARN no rule set to merge policy:', pol, len(items), 'rules skipped')
+                      continue
+                  for path, fmt in targets:
+                      if not os.path.exists(path):
+                          print('WARN merge target missing:', path)
+                          continue
+                      content = open(path, encoding='utf-8').read()
+                      have = existing_values(content)
+                      add = []
+                      for typ, val in items:
+                          if val in have:
+                              continue
+                          line = render_merge(fmt, typ, val)
+                          if line:
+                              add.append(line)
+                      if add:
+                          if not content.endswith('\n'):
+                              content += '\n'
+                          content += '# === 我的规则（custom.txt 合并，勿手动改）===\n'
+                          content += '\n'.join(add) + '\n'
+                          with open(path, 'w', encoding='utf-8') as f:
+                              f.write(content)
+                      print('merged into', path, 'added', len(add), 'of', len(items))
 
           # 1. fetch + clean configs
           configs = {}
@@ -145,8 +178,6 @@ jobs:
           done = {}
           for url, local in sorted(url_to_local.items()):
               if local in done:
-                  if done[local] != url:
-                      print('WARN name collision, keep first:', local, done[local], url)
                   continue
               done[local] = url
               try:
@@ -159,13 +190,15 @@ jobs:
                   f.write(content)
           print('mirrored files:', len(done))
 
-          # 3. rewrite rule-set URLs to toolkit, inject custom rules, write configs
+          # 3. merge custom.txt rules into the rule set files
           custom = load_custom()
           print('custom rules:', len(custom))
+          merge_custom(custom)
+
+          # 4. rewrite rule-set URLs to toolkit and write configs (configs stay clean)
           for path, txt in configs.items():
               for url, local in url_to_local.items():
                   txt = txt.replace(url, RAW + local)
-              txt = inject(path, txt, custom)
               os.makedirs(os.path.dirname(path), exist_ok=True)
               with open(path, 'w', encoding='utf-8') as f:
                   f.write(txt)
@@ -179,6 +212,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "no changes"
           else
-            git commit -m "sync configs and rule sets from upstream forks"
+            git commit -m "sync configs and rule sets, merge custom rules"
             git push
           fi
