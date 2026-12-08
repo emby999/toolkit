@@ -1,0 +1,61 @@
+name: Sync configs
+
+permissions:
+  contents: write
+
+on:
+  schedule:
+    - cron: '0 21 * * 0'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and clean configs
+        run: |
+          python3 <<'PY'
+          import urllib.request, re, os
+
+          SOURCES = {
+              'configs/QuantumultX.conf': 'https://raw.githubusercontent.com/emby999/wool_scripts/main/QuantumultX/config/QuanX.conf',
+              'configs/Loon.conf': 'https://raw.githubusercontent.com/emby999/wool_scripts/main/Loon/config/Loon.conf',
+              'configs/Shadowrocket.conf': 'https://raw.githubusercontent.com/emby999/wool_scripts/main/Shadowrocket/config/Shadow-iOS.conf',
+              'configs/Egern.yaml': 'https://raw.githubusercontent.com/emby999/wool_scripts/main/Egern/config/Egern_iOS.yaml',
+              'configs/Surge.conf': 'https://raw.githubusercontent.com/emby999/Surge/Master/Conf/Spec/Surge.conf',
+              'configs/Clash.yaml': 'https://raw.githubusercontent.com/emby999/Clash/Master/Yaml/Clash_Max.yaml',
+          }
+
+          def clean(path, txt):
+              for suf in ['@奶思', '@bm7', '@fmz200']:
+                  txt = txt.replace(suf, '')
+              txt = txt.replace('raw.githubusercontent.com/Rabbit-Spec/Surge', 'raw.githubusercontent.com/emby999/Surge')
+              txt = txt.replace('我的机场', '我的订阅')
+              txt = txt.replace('机场的订阅地址', '订阅地址')
+              if path.endswith('QuantumultX.conf'):
+                  txt = re.sub(r'^profile_img_url=.*\n', '', txt, flags=re.M)
+              if path.endswith('Surge.conf'):
+                  txt = re.sub(r'^# > 配置作者：.*\n', '', txt, flags=re.M)
+              return txt
+
+          for path, url in SOURCES.items():
+              with urllib.request.urlopen(url, timeout=60) as r:
+                  txt = r.read().decode('utf-8')
+              txt = clean(path, txt)
+              os.makedirs(os.path.dirname(path), exist_ok=True)
+              with open(path, 'w', encoding='utf-8') as f:
+                  f.write(txt)
+              print('synced', path, len(txt.encode()))
+          PY
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add configs/
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "sync configs from upstream forks"
+            git push
+          fi
