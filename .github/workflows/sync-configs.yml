@@ -74,6 +74,15 @@ jobs:
               if m: return 'rules/' + m.group(1).lower() + '/' + m.group(2)
               return None
 
+          TYPE_ALIAS = {'HOST': 'DOMAIN', 'HOST-SUFFIX': 'DOMAIN-SUFFIX',
+                        'HOST-KEYWORD': 'DOMAIN-KEYWORD', 'IP-CIDR': 'IP-CIDR',
+                        'IP6-CIDR': 'IP-CIDR6', 'IP-CIDR6': 'IP-CIDR6',
+                        'DOMAIN': 'DOMAIN', 'DOMAIN-SUFFIX': 'DOMAIN-SUFFIX',
+                        'DOMAIN-KEYWORD': 'DOMAIN-KEYWORD', 'GEOIP': 'GEOIP'}
+          POLICY_ALIAS = {'直连': 'DIRECT', '代理': 'PROXY', 'AI': '人工智能',
+                          'AIGC': '人工智能', '智能助理': '人工智能',
+                          '拦截': 'REJECT', '拒绝': 'REJECT'}
+
           def load_custom():
               rules = []
               if os.path.exists('rules/custom.txt'):
@@ -81,12 +90,16 @@ jobs:
                       line = line.strip()
                       if not line or line.startswith('#'):
                           continue
-                      parts = [p.strip() for p in line.split(',')]
-                      if len(parts) == 3:
-                          alias = {'HOST': 'DOMAIN', 'HOST-SUFFIX': 'DOMAIN-SUFFIX',
-                                   'HOST-KEYWORD': 'DOMAIN-KEYWORD', 'IP-CIDR': 'IP-CIDR'}
-                          parts[0] = alias.get(parts[0].upper(), parts[0].upper())
-                          rules.append(parts)
+                      parts = [p.strip() for p in re.split(r'[,，]', line)]
+                      if len(parts) != 3:
+                          print('WARN skip unrecognized custom line:', line)
+                          continue
+                      typ = TYPE_ALIAS.get(parts[0].upper())
+                      if not typ:
+                          print('WARN skip unknown rule type:', line)
+                          continue
+                      pol = POLICY_ALIAS.get(parts[2], parts[2])
+                      rules.append([typ, parts[1], pol])
               return rules
 
           # policy -> [(rule set file, format)] ; format: list / qx:China / qx:Global / clash / clash-domain
@@ -121,7 +134,10 @@ jobs:
                   return f'{typ},{val}'
               if fmt.startswith('qx:'):
                   t = {'DOMAIN': 'HOST', 'DOMAIN-SUFFIX': 'HOST-SUFFIX',
-                       'DOMAIN-KEYWORD': 'HOST-KEYWORD', 'IP-CIDR': 'IP-CIDR'}[typ]
+                       'DOMAIN-KEYWORD': 'HOST-KEYWORD', 'IP-CIDR': 'IP-CIDR',
+                       'IP-CIDR6': 'IP6-CIDR', 'GEOIP': 'GEOIP'}.get(typ)
+                  if not t:
+                      return None
                   return f'{t},{val},{fmt[3:]}'
               if fmt == 'clash':
                   return f'  - {typ},{val}'
