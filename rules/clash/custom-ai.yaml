@@ -1,0 +1,10 @@
+# 我的 AI 规则集（例子，Clash 格式）
+# 放法：rules/clash/ 文件夹，命名 custom-ai.yaml / custom-direct.yaml /
+# custom-proxy.yaml / custom-reject.yaml
+# custom.txt 里对应策略的规则会自动合并到 payload 下面，同步不覆盖、不重复
+# 自己也可以直接往 payload 下面加规则，一行一条：
+payload:
+  # - DOMAIN-SUFFIX,example-ai.com
+  # - DOMAIN,api.example-ai.com
+# 在 Clash 配置的 rule-providers 里引用一次才生效，地址：
+# https://raw.githubusercontent.com/emby999/toolkit/main/rules/clash/custom-ai.yaml
