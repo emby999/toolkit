@@ -20,6 +20,14 @@ jobs:
         run: |
           python3 <<'PY'
           import urllib.request, re, os
+          from datetime import datetime, timezone, timedelta
+
+          NOW_CST = datetime.now(timezone(timedelta(hours=8))).strftime('%Y-%m-%d %H:%M:%S')
+
+          def stamp_time(txt):
+              # 更新时间 / UPDATED / #!date headers -> this sync's time (CST)
+              return re.sub(r'((?:更新时间|UPDATED|#!date)\s*[:：=]\s*)\d{4}[-.]\d{2}[-.]\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2})?)?',
+                            r'\g<1>' + NOW_CST, txt)
 
           SOURCES = {
               'configs/QuantumultX.conf': 'https://raw.githubusercontent.com/emby999/wool_scripts/main/QuantumultX/config/QuanX.conf',
@@ -49,7 +57,7 @@ jobs:
                   txt = re.sub(r'^profile_img_url=.*\n', '', txt, flags=re.M)
               if path.endswith('Surge.conf'):
                   txt = re.sub(r'^# > 配置作者：.*\n', '', txt, flags=re.M)
-              return txt
+              return stamp_time(txt)
 
           def clean_rules(txt):
               out = []
@@ -60,7 +68,7 @@ jobs:
                   if s.startswith(('#', '//', ';')) and any(b in line for b in BANNED):
                       continue
                   out.append(line)
-              return '\n'.join(out)
+              return stamp_time('\n'.join(out))
 
           def map_url(url):
               m = re.match(r'https://(?:github\.com/emby999/wool_scripts/raw|raw\.githubusercontent\.com/emby999/wool_scripts)/main/Loon/rule/([^/]+\.list)$', url)
