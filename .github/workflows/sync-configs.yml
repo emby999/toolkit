@@ -7,13 +7,16 @@ on:
   schedule:
     - cron: '0 21 * * 0'
   workflow_dispatch:
+  push:
+    paths:
+      - 'rules/custom.txt'
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch and clean configs
+      - name: Fetch, clean and inject custom rules
         run: |
           python3 <<'PY'
           import urllib.request, re, os
@@ -39,10 +42,69 @@ jobs:
                   txt = re.sub(r'^# > 配置作者：.*\n', '', txt, flags=re.M)
               return txt
 
+          def load_custom():
+              rules = []
+              if os.path.exists('rules/custom.txt'):
+                  for line in open('rules/custom.txt', encoding='utf-8'):
+                      line = line.strip()
+                      if not line or line.startswith('#'):
+                          continue
+                      parts = [p.strip() for p in line.split(',')]
+                      if len(parts) == 3:
+                          rules.append(parts)
+              return rules
+
+          MARK = '# === 我的规则（rules/custom.txt 同步注入，勿手动改）==='
+
+          def render(path, rules):
+              name = os.path.basename(path)
+              out = [MARK]
+              for typ, val, pol in rules:
+                  if name == 'QuantumultX.conf':
+                      t = {'DOMAIN': 'host', 'DOMAIN-SUFFIX': 'host-suffix', 'DOMAIN-KEYWORD': 'host-keyword', 'IP-CIDR': 'ip-cidr'}[typ]
+                      p = {'DIRECT': 'direct', 'REJECT': 'reject', 'PROXY': 'proxy'}.get(pol, pol)
+                      out.append(f'{t}, {val}, {p}')
+                  elif name == 'Loon.conf':
+                      p = {'PROXY': '兜底策略'}.get(pol, pol)
+                      out.append(f'{typ},{val},{p}')
+                  elif name == 'Shadowrocket.conf':
+                      out.append(f'{typ},{val},{pol}')
+                  elif name == 'Surge.conf':
+                      p = {'PROXY': '✈️ 节点选择', '人工智能': '📟 智能助理'}.get(pol, pol)
+                      out.append(f'{typ},{val},{p}')
+                  elif name == 'Clash.yaml':
+                      p = {'PROXY': 'Proxy', '人工智能': 'AIGC'}.get(pol, pol)
+                      out.append(f'  - {typ},{val},{p}')
+                  elif name == 'Egern.yaml':
+                      t = {'DOMAIN': 'domain', 'DOMAIN-SUFFIX': 'domain_suffix', 'DOMAIN-KEYWORD': 'domain_keyword', 'IP-CIDR': 'ip_cidr'}[typ]
+                      p = {'PROXY': '兜底策略'}.get(pol, pol)
+                      out.append(f'- {t}:')
+                      out.append(f'    match: {val}')
+                      out.append(f'    policy: {p}')
+                      out.append('    disabled: false')
+              return out
+
+          def inject(path, txt, rules):
+              if not rules:
+                  return txt
+              anchor = {'QuantumultX.conf': '[filter_local]', 'Loon.conf': '[Rule]',
+                        'Shadowrocket.conf': '[Rule]', 'Surge.conf': '[Rule]',
+                        'Clash.yaml': 'rules:', 'Egern.yaml': 'rules:'}[os.path.basename(path)]
+              lines = txt.split('\n')
+              for i, line in enumerate(lines):
+                  if line.strip() == anchor:
+                      lines[i+1:i+1] = render(path, rules)
+                      return '\n'.join(lines)
+              print('WARN anchor not found:', path)
+              return txt
+
+          custom = load_custom()
+          print('custom rules:', len(custom))
           for path, url in SOURCES.items():
               with urllib.request.urlopen(url, timeout=60) as r:
                   txt = r.read().decode('utf-8')
               txt = clean(path, txt)
+              txt = inject(path, txt, custom)
               os.makedirs(os.path.dirname(path), exist_ok=True)
               with open(path, 'w', encoding='utf-8') as f:
                   f.write(txt)
