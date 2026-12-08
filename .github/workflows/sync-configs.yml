@@ -51,6 +51,7 @@ jobs:
                   txt = txt.replace(suf, '')
               txt = re.sub(r'(tag=[^,@\n]*)@[A-Za-z0-9_\-]+', r'\1', txt)
               txt = txt.replace('raw.githubusercontent.com/Rabbit-Spec/Surge', 'raw.githubusercontent.com/emby999/Surge')
+              txt = txt.replace('icons/apps/spotify.png', 'icons/apps/Spotify_01.png')
               txt = txt.replace('我的机场', '我的订阅')
               txt = txt.replace('机场的订阅地址', '订阅地址')
               if path.endswith('QuantumultX.conf'):
