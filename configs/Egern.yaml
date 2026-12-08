@@ -1,7 +1,7 @@
 # Egern自用配置
 # 注意事项: 以下内容中，带“#”开头的行都是注释，去掉注释符号该行才有效
 # 文件地址：https://raw.githubusercontent.com/emby999/wool_scripts/main/Egern/config/Egern_iOS.yaml
-# 更新时间: 2026-12-08 17:37:19
+# 更新时间: 2026-12-08 17:40:00
 
 ipv6: true
 vif_only: true
@@ -427,8 +427,6 @@ modules:
 - name: 获取cookie&token合集
   url: https://github.com/emby999/wool_scripts/raw/main/Surge/module/cookies.module
   enabled: false
-- url: http://script.hub/file/_start_/https://raw.githubusercontent.com/Tartarus2014/Loon-Script/refs/heads/master/Plugin/skip-proxy.lpx/_end_/skip-proxy.sgmodule?type=loon-plugin&target=surge-module&del=true&jqEnabled=true
-  enabled: true
 - name: 'Script Hub: 重写 & 规则集转换'
   url: https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/refs/heads/main/modules/script-hub.beta.egern.yaml
   enabled: true
