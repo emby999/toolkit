@@ -157,7 +157,29 @@ jobs:
               for pol, items in by_policy.items():
                   targets = MERGE_TARGETS.get(pol)
                   if not targets:
-                      print('WARN no rule set to merge policy:', pol, len(items), 'rules skipped')
+                      # policy written as a rule set name: merge into the
+                      # same-named set in every platform folder that has one
+                      targets = []
+                      for plat in ['loon', 'quantumultx', 'shadowrocket', 'surge', 'clash', 'egern']:
+                          folder = 'rules/' + plat
+                          if not os.path.isdir(folder):
+                              continue
+                          for fn in sorted(os.listdir(folder)):
+                              stem, dot, ext = fn.rpartition('.')
+                              if not dot or ext not in ('list', 'yaml'):
+                                  continue
+                              if stem.lower() != pol.lower():
+                                  continue
+                              if plat == 'quantumultx':
+                                  fmt = 'qx:' + stem
+                              elif plat == 'clash':
+                                  body = open(folder + '/' + fn, encoding='utf-8').read()
+                                  fmt = 'clash' if 'DOMAIN-' in body else 'clash-domain'
+                              else:
+                                  fmt = 'list'
+                              targets.append((folder + '/' + fn, fmt))
+                  if not targets:
+                      print('WARN no rule set named', pol, '-', len(items), 'rules skipped')
                       continue
                   for path, fmt in targets:
                       if not os.path.exists(path):
@@ -172,6 +194,8 @@ jobs:
                           line = render_merge(fmt, typ, val)
                           if line:
                               add.append(line)
+                          else:
+                              print('WARN', path, 'cannot carry', typ, val, '- skipped')
                       if add:
                           if not content.endswith('\n'):
                               content += '\n'
