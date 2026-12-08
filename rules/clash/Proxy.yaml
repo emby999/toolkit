@@ -1,5 +1,4 @@
-# REPO: https://github.com/emby999/Clash
-# UPDATED: 2026.12.06 11:40:18
+# UPDATED: 2026.12.08 16:02:20
 # TOTAL: 27313
 
 payload:
@@ -11,6 +10,7 @@ payload:
   - DOMAIN-SUFFIX,dbrand.com
   - DOMAIN-SUFFIX,home-assistant.io
   - DOMAIN-SUFFIX,betterdisplay.pro
+  # ======= Telegram（Sukka） ========
   - DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
   - DOMAIN-SUFFIX,t.me
   - DOMAIN-SUFFIX,tx.me
