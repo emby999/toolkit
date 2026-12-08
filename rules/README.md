@@ -28,6 +28,8 @@ DOMAIN-SUFFIX,example.com,YouTube
 
 不要直接改同步来的规则集文件，每周会被上游覆盖；改动都写在 `custom.txt` 里，或自己的 custom 集里。同步不会删你的文件。
 
+另外每周同步两个推荐集并自动接进配置：Loyalsoldier 直连/代理/拦截（Clash）、秋风广告拦截轻量版 Only.Ads（QuantumultX/Loon/Surge/Shadowrocket/Clash，REJECT）。
+
 ## 自己加规则集
 
 命名（同步靠文件名认策略，`custom.txt` 里对应策略的规则自动合并进去）：
