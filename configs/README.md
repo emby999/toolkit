@@ -1,4 +1,4 @@
 # configs
 
-配置文件：Quantumult X、Loon、Shadowrocket、Surge、Clash、Egern
+配置文件：QuantumultX、Loon、Shadowrocket、Surge、Clash、Egern
 
