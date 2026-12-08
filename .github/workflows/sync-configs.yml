@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'rules/custom.txt'
+      - 'rules/**'
 
 jobs:
   sync:
@@ -180,6 +180,114 @@ jobs:
                               f.write(content)
                       print('merged into', path, 'added', len(add), 'of', len(items))
 
+
+          PLATFORM_CONFIG = {'loon': 'configs/Loon.conf', 'quantumultx': 'configs/QuantumultX.conf',
+                             'shadowrocket': 'configs/Shadowrocket.conf', 'surge': 'configs/Surge.conf',
+                             'clash': 'configs/Clash.yaml', 'egern': 'configs/Egern.yaml'}
+          EXISTING_GROUP = {
+              'custom-ai': {'loon': '人工智能', 'quantumultx': '人工智能', 'shadowrocket': '人工智能',
+                            'surge': '📟 智能助理', 'clash': 'AIGC', 'egern': '人工智能'},
+              'custom-direct': {'loon': 'DIRECT', 'quantumultx': 'direct', 'shadowrocket': 'DIRECT',
+                                'surge': 'DIRECT', 'clash': 'DIRECT', 'egern': 'DIRECT'},
+              'custom-proxy': {'loon': '兜底策略', 'quantumultx': 'proxy', 'shadowrocket': 'PROXY',
+                               'surge': '✈️ 节点选择', 'clash': 'Proxy', 'egern': '兜底策略'},
+              'custom-reject': {'loon': 'REJECT', 'quantumultx': 'reject', 'shadowrocket': 'REJECT',
+                                'surge': 'REJECT', 'clash': 'REJECT', 'egern': 'REJECT'},
+          }
+          ICON_BASE = 'https://raw.githubusercontent.com/emby999/wool_scripts/main/icons/apps/'
+          ICON_FALLBACK = ICON_BASE + 'Loon_02.png'
+
+          def find_icon(stem):
+              cands = [stem + '.png', stem.lower() + '.png', stem + '_01.png',
+                       stem.lower() + '_01.png', stem + '1.png', stem.capitalize() + '.png']
+              for c in dict.fromkeys(cands):
+                  try:
+                      req = urllib.request.Request(ICON_BASE + c, method='HEAD',
+                                                   headers={'User-Agent': 'Mozilla/5.0'})
+                      with urllib.request.urlopen(req, timeout=15) as r:
+                          if r.status == 200:
+                              return ICON_BASE + c
+                  except Exception:
+                      pass
+              return ICON_FALLBACK
+
+          def insert_after(txt, anchor, new_lines):
+              lines = txt.split('\n')
+              for i, line in enumerate(lines):
+                  if line.strip() == anchor:
+                      lines[i+1:i+1] = new_lines
+                      return '\n'.join(lines)
+              print('WARN anchor not found:', anchor)
+              return txt
+
+          def wire_user_sets(configs, mirrored):
+              # user-added rule set files get a policy group (with icon) + reference
+              # injected into the matching platform config on every sync
+              for plat, cfg_path in PLATFORM_CONFIG.items():
+                  folder = 'rules/' + plat
+                  if not os.path.isdir(folder):
+                      continue
+                  for fn in sorted(os.listdir(folder)):
+                      if not fn.endswith(('.list', '.yaml')):
+                          continue
+                      local = folder + '/' + fn
+                      if local in mirrored:
+                          continue
+                      stem = fn.rsplit('.', 1)[0]
+                      url = RAW + local
+                      txt = configs[cfg_path]
+                      if url in txt:
+                          continue
+                      group = EXISTING_GROUP.get(stem, {}).get(plat)
+                      is_new_group = group is None
+                      if is_new_group:
+                          group = stem
+                      icon = find_icon(stem) if is_new_group else ICON_FALLBACK
+                      if plat == 'quantumultx':
+                          if is_new_group and ('static=' + group + ',') not in txt:
+                              txt = insert_after(txt, '[policy]', [
+                                  f'static={group}, proxy, direct, 香港节点, 台湾节点, 美国节点, 日本节点, 韩国节点, 狮城节点, img-url={icon}'])
+                          txt = insert_after(txt, '[filter_remote]', [
+                              f'{url}, tag={stem}, img-url={icon}, force-policy={group}, update-interval=86400, opt-parser=true, enabled=true'])
+                      elif plat == 'loon':
+                          if is_new_group and (group + ' = select') not in txt:
+                              txt = insert_after(txt, '[Proxy Group]', [
+                                  f'{group} = select,香港节点,台湾节点,狮城节点,美国节点,日本节点,韩国节点,DIRECT,img-url = {icon}'])
+                          txt = insert_after(txt, '[Remote Rule]', [
+                              f'{url}, policy={group}, tag={stem}, enabled=true'])
+                      elif plat == 'shadowrocket':
+                          if is_new_group and (group + ' = select') not in txt:
+                              txt = insert_after(txt, '[Proxy Group]', [
+                                  f'{group} = select,PROXY,香港节点,台湾节点,日本节点,狮城节点,韩国节点,美国节点'])
+                          txt = insert_after(txt, '[Rule]', [f'RULE-SET,{url},{group}'])
+                      elif plat == 'surge':
+                          if is_new_group and (group + ' = select') not in txt:
+                              txt = insert_after(txt, '[Proxy Group]', [
+                                  f'{group} = select, ✈️ 节点选择, 🇭🇰 香港节点, 🇺🇲 美国节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇹🇼 台湾节点, 🇸🇬 新加坡节点, icon-url={icon}'])
+                          txt = insert_after(txt, '[Rule]', [f'RULE-SET,{url},{group}'])
+                      elif plat == 'clash':
+                          if is_new_group and ('name: ' + group + ',') not in txt and ("name: '" + group + "',") not in txt:
+                              txt = insert_after(txt, 'proxy-groups:', [
+                                  f"  - {{name: '{group}', type: select, proxies: [Proxy, DIRECT, 🇭🇰 香港节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇸🇬 新加坡节点], icon: '{icon}'}}"])
+                          txt = insert_after(txt, 'rule-providers:', [
+                              f'  {stem}:', '    <<: *RuleSet', f"    url: '{url}'",
+                              f"    path: './RuleSet/{stem}.yaml'"])
+                          txt = insert_after(txt, 'rules:', [f'  - RULE-SET,{stem},{group}'])
+                      elif plat == 'egern':
+                          if is_new_group and ('name: ' + group) not in txt:
+                              txt = insert_after(txt, 'policy_groups:', [
+                                  '- select:', f'    name: {group}', '    policies:',
+                                  '    - 香港节点', '    - 美国节点', '    - 狮城节点',
+                                  '    - 日本节点', '    - 台湾节点', '    - 韩国节点',
+                                  '    - DIRECT', '    flatten: false',
+                                  f'    icon: {icon}', '    hidden: false'])
+                          txt = insert_after(txt, 'rules:', [
+                              '- rule_set:', f'    name: {stem}', f'    match: {url}',
+                              f'    policy: {group}', '    disabled: false'])
+                      configs[cfg_path] = txt
+                      print('wired user set', local, '->', cfg_path, 'group', group)
+              return configs
+
           # 1. fetch + clean configs
           configs = {}
           for path, url in SOURCES.items():
@@ -255,10 +363,12 @@ jobs:
           merge_custom(custom)
           merge_user_sets(custom)
 
-          # 4. rewrite rule-set URLs to toolkit and write configs (configs stay clean)
-          for path, txt in configs.items():
+          # 4. rewrite rule-set URLs to toolkit, wire user sets, write configs
+          for path in configs:
               for url, local in url_to_local.items():
-                  txt = txt.replace(url, RAW + local)
+                  configs[path] = configs[path].replace(url, RAW + local)
+          configs = wire_user_sets(configs, set(url_to_local.values()))
+          for path, txt in configs.items():
               os.makedirs(os.path.dirname(path), exist_ok=True)
               with open(path, 'w', encoding='utf-8') as f:
                   f.write(txt)
