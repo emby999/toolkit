@@ -10,7 +10,6 @@ on:
   push:
     paths:
       - 'rules/**'
-      - 'modules/**'
 
 jobs:
   sync:
@@ -381,20 +380,6 @@ jobs:
                   f.write(content)
           print('extra sets:', len(EXTRA))
 
-          # 2c. modules: mirrored verbatim from upstream
-          MODULES = {
-              'modules/quantumultx/one.conf': 'https://one-api.zzxu.de/one/one.conf',
-          }
-          for local, url in sorted(MODULES.items()):
-              try:
-                  content = fetch(url)
-              except Exception as e:
-                  print('WARN module fetch failed, keep existing copy:', url, e)
-                  continue
-              os.makedirs(os.path.dirname(local), exist_ok=True)
-              with open(local, 'w', encoding='utf-8') as f:
-                  f.write(content)
-          print('modules mirrored:', len(MODULES))
 
           def wire_extra(configs):
               # reference the extra sets in each config (re-applied every sync)
@@ -489,7 +474,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add configs/ rules/ modules/
+          git add configs/ rules/
           if git diff --cached --quiet; then
             echo "no changes"
           else
