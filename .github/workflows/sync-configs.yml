@@ -3,6 +3,10 @@ name: Sync configs
 permissions:
   contents: write
 
+concurrency:
+  group: sync-configs
+  cancel-in-progress: false
+
 on:
   schedule:
     - cron: '30 */6 * * *'
@@ -479,5 +483,11 @@ jobs:
             echo "no changes"
           else
             git commit -m "sync configs and rule sets, merge custom rules"
-            git push
+            ok=0
+            for i in 1 2 3; do
+              if git pull --rebase origin main && git push; then ok=1; break; fi
+              echo "push attempt $i failed, retrying..."
+              sleep 5
+            done
+            if [ "$ok" != 1 ]; then echo "push failed after retries"; exit 1; fi
           fi
