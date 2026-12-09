@@ -1,7 +1,7 @@
 # Egern自用配置
 # 注意事项: 以下内容中，带“#”开头的行都是注释，去掉注释符号该行才有效
 # 文件地址：https://raw.githubusercontent.com/emby999/wool_scripts/main/Egern/config/Egern_iOS.yaml
-# 更新时间: 2026-12-08 23:42:18
+# 更新时间: 2026-12-10 00:57:11
 
 ipv6: true
 vif_only: true
@@ -240,11 +240,6 @@ policy_groups:
     icon: https://raw.githubusercontent.com/emby999/wool_scripts/main/icons/apps/SubStore.png
     hidden: false
 rules:
-- rule_set:
-    name: reject
-    match: https://raw.githubusercontent.com/emby999/toolkit/main/rules/loon/reject.list
-    policy: REJECT
-    disabled: false
 - domain_suffix:
     match: boxjs.com
     policy: 兜底策略

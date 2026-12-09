@@ -121,7 +121,7 @@ IPCIDR: &IPCIDR {type: http, behavior: ipcidr, interval: 86400, format: yaml, pr
 
 # 策略组
 proxy-groups: 
-  - {name: 'reject', type: select, proxies: [REJECT, Proxy, DIRECT, 🇭🇰 香港节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇸🇬 新加坡节点], icon: 'https://raw.githubusercontent.com/emby999/wool_scripts/main/icons/apps/Reject.png'}
+  - {name: 'reject', type: select, proxies: [Proxy, DIRECT, 🇭🇰 香港节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇸🇬 新加坡节点], icon: 'https://raw.githubusercontent.com/emby999/wool_scripts/main/icons/apps/Reject.png'}
   - {name: Proxy, type: select, proxies: [🇭🇰 香港节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇸🇬 新加坡节点], icon: 'https://raw.githubusercontent.com/emby999/Surge/Master/Conf/icon/Proxy.png'}
   - {name: Apple, type: select, proxies: [DIRECT, Proxy, 🇭🇰 香港节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇸🇬 新加坡节点], icon: 'https://raw.githubusercontent.com/emby999/Surge/Master/Conf/icon/Apple_Arcade.png'}
   - {name: AIGC, type: select, proxies: [Proxy, 🇭🇰 香港节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇰🇷 韩国节点, 🇸🇬 新加坡节点], icon: 'https://raw.githubusercontent.com/emby999/Surge/Master/Conf/icon/ChatGPT.png'}
@@ -259,37 +259,37 @@ rule-providers:
 rules:
   - RULE-SET,reject,reject
 # > 局域网地址
-  - RULE-SET,LAN,DIRECT
-  - RULE-SET,AWAvenue,REJECT
-  - RULE-SET,Loyalsoldier-Reject,REJECT
+ - RULE-SET,LAN,DIRECT
+ - RULE-SET,AWAvenue,REJECT
+ - RULE-SET,Loyalsoldier-Reject,REJECT
 # > 智能助理
-  - RULE-SET,AIGC,AIGC
+ - RULE-SET,AIGC,AIGC
 # > 苹果服务
-  - RULE-SET,Apple,Apple
+ - RULE-SET,Apple,Apple
 # > 微软服务
-  - RULE-SET,Microsoft,Microsoft
+ - RULE-SET,Microsoft,Microsoft
 # > 社交平台
-  - RULE-SET,Telegram,Telegram
+ - RULE-SET,Telegram,Telegram
 # > 游戏平台
-  - RULE-SET,Game,Game
+ - RULE-SET,Game,Game
 # > 流媒体
-  - RULE-SET,YouTube,YouTube
-  - RULE-SET,Netflix,Netflix
-  - RULE-SET,Disney+,Disney+
-  - RULE-SET,Spotify,Spotify
-  - RULE-SET,TikTok,TikTok
-  - RULE-SET,BiliBili,BiliBili
-  - RULE-SET,ChinaMedia,DIRECT
-  - RULE-SET,GlobalMedia,GlobalMedia
+ - RULE-SET,YouTube,YouTube
+ - RULE-SET,Netflix,Netflix
+ - RULE-SET,Disney+,Disney+
+ - RULE-SET,Spotify,Spotify
+ - RULE-SET,TikTok,TikTok
+ - RULE-SET,BiliBili,BiliBili
+ - RULE-SET,ChinaMedia,DIRECT
+ - RULE-SET,GlobalMedia,GlobalMedia
 # > Proxy
-  - RULE-SET,Proxy,Proxy
+ - RULE-SET,Proxy,Proxy
 # > China
-  - RULE-SET,Loyalsoldier-Proxy,Proxy
-  - RULE-SET,China,DIRECT
+ - RULE-SET,Loyalsoldier-Proxy,Proxy
+ - RULE-SET,China,DIRECT
 # > ChinaCIDR
-  - RULE-SET,ChinaCIDR,DIRECT
+ - RULE-SET,ChinaCIDR,DIRECT
 # > GEOIP
-  - RULE-SET,Loyalsoldier-Direct,DIRECT
-  - GEOIP,CN,DIRECT
+ - RULE-SET,Loyalsoldier-Direct,DIRECT
+ - GEOIP,CN,DIRECT
 # > 兜底规则
-  - MATCH,Proxy
+ - MATCH,Proxy
