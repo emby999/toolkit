@@ -287,6 +287,11 @@ jobs:
                       is_new_group = group is None
                       if is_new_group:
                           group = stem
+                      if stem in ('reject', 'custom-reject'):
+                          # blocking binds at the reference line (built-in REJECT);
+                          # never create a select group for it
+                          group = 'reject' if plat == 'quantumultx' else 'REJECT'
+                          is_new_group = False
                       icon = find_icon(stem) if is_new_group else ICON_FALLBACK
                       if plat == 'quantumultx':
                           if is_new_group and ('static=' + group + ',') not in txt:
@@ -317,7 +322,7 @@ jobs:
                           txt = insert_after(txt, 'rule-providers:', [
                               f'  {stem}:', '    <<: *RuleSet', f"    url: '{url}'",
                               f"    path: './RuleSet/{stem}.yaml'"])
-                          txt = insert_after(txt, 'rules:', [f'  - RULE-SET,{stem},{group}'])
+                          txt = insert_after(txt, 'rules:', [f' - RULE-SET,{stem},{group}'])
                       elif plat == 'egern':
                           if is_new_group and ('name: ' + group) not in txt:
                               txt = insert_after(txt, 'policy_groups:', [
@@ -414,6 +419,11 @@ jobs:
               clash = clash.replace(' - GEOIP,CN,DIRECT\n',
                   ' - RULE-SET,Loyalsoldier-Direct,DIRECT\n - GEOIP,CN,DIRECT\n', 1)
               configs['configs/Clash.yaml'] = clash
+              egern = configs['configs/Egern.yaml']
+              configs['configs/Egern.yaml'] = insert_after(egern, 'rules:', [
+                  '- rule_set:', '    name: reject',
+                  '    match: ' + RAW + 'rules/loon/reject.list',
+                  '    policy: REJECT', '    disabled: false'])
               return configs
 
           def merge_user_sets(rules):
