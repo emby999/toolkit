@@ -1,6 +1,6 @@
 # REPO: https://github.com/emby999/Surge
-# UPDATED: 2026-12-10 23:51:07
-# TOTAL: 427
+# UPDATED: 2026-12-11 17:20:48
+# TOTAL: 429
 
 # ======= 手动维护规则 ========
 # Cursor
@@ -364,6 +364,8 @@ DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
 DOMAIN-SUFFIX,q.eu-central-1.amazonaws.com
 DOMAIN-SUFFIX,q.us-east-1.amazonaws.com
 DOMAIN-SUFFIX,qoder.com
+DOMAIN-SUFFIX,qwen.ai
+DOMAIN-SUFFIX,qwenlm.ai
 DOMAIN-SUFFIX,recraft.ai
 DOMAIN-SUFFIX,repl.co
 DOMAIN-SUFFIX,repl.it
