@@ -1,6 +1,6 @@
 # REPO: https://github.com/emby999/Clash
-# UPDATED: 2026-12-11 21:10:23
-# TOTAL: 27312
+# UPDATED: 2026-12-12 09:51:17
+# TOTAL: 27313
 
 payload:
   # ======= 手动维护规则 ========
@@ -5538,6 +5538,7 @@ payload:
   - DOMAIN-SUFFIX,buycheapbeatsdreuk.com
   - DOMAIN-SUFFIX,buydrdrebeatbox.com
   - DOMAIN-SUFFIX,buyfast-paysmart.net
+  - DOMAIN-SUFFIX,buygpt.pro
   - DOMAIN-SUFFIX,buyingfacebooklikes.com
   - DOMAIN-SUFFIX,buyitnow.com
   - DOMAIN-SUFFIX,buyitnow.net
