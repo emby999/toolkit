@@ -1,6 +1,6 @@
 #!name=Talkatone分流
 #!desc=对Talkatone相关服务进行分流，建议选择美区
-#!date：2026-12-13 20:52:09
+#!date：2026-12-13 21:08:37
 #############################################
 
 host-suffix, tktn.be, Talkatone
