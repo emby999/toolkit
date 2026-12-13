@@ -8,8 +8,6 @@ concurrency:
   cancel-in-progress: false
 
 on:
-  schedule:
-    - cron: '47 * * * *'
   workflow_dispatch:
   push:
     paths:
