@@ -56,3 +56,142 @@ host, log.snssdk.com, reject
 # host-keyword, mssdk, reject
 # host-keyword, polaris, reject
 # host-keyword, minigame, reject
+
+# ===== 以下为各 App 净化重写中移出的广告域名拦截（2026-12-14）=====
+# 说明：域名拦截走分流规则 REJECT，不进重写 MITM，避免 QX 解密过多域名崩溃断开
+
+# 拼多多广告/统计域名
+host, titan.pinduoduo.com, reject
+host, xg.pinduoduo.com, reject
+host, apm.pinduoduo.com, reject
+host, th.pinduoduo.com, reject
+host, meta.pinduoduo.com, reject
+host-suffix, pddpic.com, reject
+
+# 汽水音乐广告/日志域名
+host, frontier-aweme-hl.snssdk.com, reject
+host, frontier-aweme.snssdk.com, reject
+host, frontier-quic-test.bytedance.com, reject
+host, mon.zijieapi.com, reject
+host, bds.snssdk.com, reject
+host, dm.bytedance.com, reject
+host, dm.pstatp.com, reject
+host, dm.toutiao.com, reject
+host, s3a.pstatp.com, reject
+host, sdfp.snssdk.com, reject
+host, tosv.boe.byted.org, reject
+host, tosv.byted.org, reject
+host, extlog.snssdk.com, reject
+host, mssdk-bu.bytedance.com, reject
+host, toblog.ctobsnssdk.com, reject
+host, mssdk.volces.com, reject
+host, pangolin.snssdk.com, reject
+host, gromore.pangolin-sdk-toutiao.com, reject
+host-keyword, -ad-sign.byteimg.com, reject
+host-keyword, log-api.pangolin-sdk-toutiao, reject
+host-keyword, -ad.byteoversea.com, reject
+host-keyword, video-cn.snssdk.com, reject
+host-keyword, asiad.byteactivity, reject
+
+# 中国移动广告/统计域名
+host-suffix, cmicapm.com, reject
+host, jiguang.coc.10086.cn, reject
+host, uba.cmft.com.cn, reject
+host, yxfk.market.chinamobile.com, reject
+host, uem.migu.cn, reject
+host, da.mmarket.com, reject
+host, dfp.cmft.com.cn, reject
+host, mtm.online-cmcc.cn, reject
+host, ad.mcloud.139.com, reject
+host-suffix, gdt.qq.com, reject
+host, e.qq.com, reject
+host-suffix, pangolin-sdk-toutiao.com, reject
+host-suffix, pglstatp-toutiao.com, reject
+host-suffix, bytegoofy.com, reject
+host, cfgc.zztfly.com, reject
+host, cfgc.flysleep.cn, reject
+
+# QQ音乐广告/统计域名
+host, adstats.tencentmusic.com, reject
+host, ad.tencentmusic.com, reject
+host, adcdn.tencentmusic.com, reject
+host, adcdn6.tencentmusic.com, reject
+host, adexpo.tencentmusic.com, reject
+host, adclick.tencentmusic.com, reject
+host, mc.tencentmusic.com, reject
+host, monitor.music.qq.com, reject
+host, tmead.y.qq.com, reject
+host, tmeadbak.y.qq.com, reject
+host, tmeadquic.y.qq.com, reject
+host, tmeadcomm.y.qq.com, reject
+host, otheve.beacon.qq.com, reject
+host, stat.y.qq.com, reject
+host, oth.str.mdt.qq.com, reject
+host, h.trace.qq.com, reject
+host, sdk.e.qq.com, reject
+host, p.l.qq.com, reject
+host, us.l.qq.com, reject
+host, tangram.e.qq.com, reject
+host-suffix, imtmp.net, reject
+host-suffix, rqd.qq.com, reject
+host-suffix, wup.imtt.qq.com, reject
+host-suffix, e.qq.com, reject
+host, amsweb-cdn-gz-1258344696.file.myqcloud.com, reject
+host, wallpaper-1258344696.file.myqcloud.com, reject
+host, xs.gdt.qq.com, reject
+
+# 腾讯视频广告/统计域名
+host, adsmind.gdtimg.com, reject
+host, info4.video.qq.com, reject
+host, info6.video.qq.com, reject
+host, ios.video.mpush.qq.com, reject
+host, pgdt.gtimg.cn, reject
+host, tpns.qq.com, reject
+host, vv6.video.qq.com, reject
+host-suffix, l.qq.com, reject
+host-keyword, trace.qq.com, reject
+host-keyword, trace.video.qq.com, reject
+host, ugchsy.gtimg.com, reject
+host, rmonitor.qq.com, reject
+host, activity.video.qq.com, reject
+host, iacc.qq.com, reject
+host, tux.qq.com, reject
+host, aegis.qq.com, reject
+host, rdelivery.qq.com, reject
+host-suffix, static-res.qq.com, reject
+host-suffix, gdtimg.com, reject
+host-suffix, video.mpush.qq.com, reject
+host-suffix, api.poll.video.qq.com, reject
+host-suffix, tpns.tencent.com, reject
+host-suffix, omgmta.qq.com, reject
+host-suffix, omgmta1.qq.com, reject
+host-keyword, track.qq.com, reject
+host-keyword, pgdt.gtimg.c, reject
+host-keyword, 1258344696.file.myqcloud.com, reject
+host, btrace.video.qq.com, reject
+host, p2.l.qq.com, reject
+host, rpt.gdt.qq.com, reject
+host, v3.gdt.qq.com, reject
+host-suffix, tetrack.qq.com, reject
+host, stat.tpns.tencent.com, reject
+host, wallpaper-test-1258344696.file.myqcloud.com, reject
+
+# 中国联通开屏广告域名
+host, m1.ad.10010.com, reject
+host-suffix, ad.10010.com, reject
+
+# 中国电信广告域名
+host, ad.21cn.com, reject
+host, ad.k.21cn.com, reject
+host, admarket.21cn.com, reject
+host, adshows.21cn.com, reject
+
+# 微博广告域名
+host, huodong.weibo.cn, reject
+host-suffix, biz.weibo.com, reject
+
+# B站广告域名
+host, api.biliapi.com, reject
+host, app.biliapi.com, reject
+host, api.biliapi.net, reject
+host, app.biliapi.net, reject
