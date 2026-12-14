@@ -1,5 +1,4 @@
-# REPO: https://github.com/emby999/Surge
-# UPDATED: 2026-12-13 21:08:37
+# UPDATED: 2026-12-14 08:17:42
 # TOTAL: 27331
 
 # ======= 手动维护规则 ========
@@ -19,6 +18,7 @@ DOMAIN-SUFFIX,home-assistant.io
 DOMAIN-SUFFIX,betterdisplay.pro
 # TikTok
 DOMAIN-SUFFIX,tiktokcdn.com
+# ======= Telegram（Sukka） ========
 DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 IP-CIDR,91.105.192.0/23,no-resolve
 IP-CIDR,91.108.4.0/22,no-resolve
