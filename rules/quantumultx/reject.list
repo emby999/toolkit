@@ -186,3 +186,11 @@ host, api.biliapi.com, reject
 host, app.biliapi.com, reject
 host, api.biliapi.net, reject
 host, app.biliapi.net, reject
+
+# 淘宝广告/统计域名
+host, adashx.m.taobao.com, reject
+host, h-adashx.ut.taobao.com, reject
+host, ut.taobao.com, reject
+host, hudong.alicdn.com, reject
+host, ems.youku.com, reject
+# host, ossgw.alicdn.com, reject  # 阿里云OSS网关，误杀风险，已停用
