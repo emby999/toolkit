@@ -194,3 +194,28 @@ host, ut.taobao.com, reject
 host, hudong.alicdn.com, reject
 host, ems.youku.com, reject
 # host, ossgw.alicdn.com, reject  # 阿里云OSS网关，误杀风险，已停用
+
+# 京东广告/统计域名（奶思 blockAds + Jard1n）
+host, dns.jd.com, reject
+host-suffix, jzt.jd.com, reject
+host-suffix, du.jd.com, reject
+host-suffix, c-nfa.jd.com, reject
+host-suffix, cm.jd.com, reject
+host-suffix, kepler.jd.com, reject
+host, bdsp.x.jd.com, reject
+host-suffix, keplerapi.jd.com, reject
+host, dgstatic.jd.com, reject
+host-suffix, jdqd.jd.com, reject
+# host-suffix, img-x.jd.com, reject  # 商品图域，误杀风险，已停用
+# host-suffix, mapi.m.jd.com, reject  # 接口域，误杀风险，已停用
+# host-suffix, policy.jd.com, reject  # 误杀风险，已停用
+
+# 淘宝补充广告域名（奶思 blockAds）
+host, tunion-api.m.taobao.com, reject
+host, acs4baichuan.m.taobao.com, reject
+host, adashxgc.ut.taobao.com, reject
+host-suffix, apoll.m.taobao.com, reject
+host-suffix, dsp.simba.taobao.com, reject
+# host-suffix, w.m.taobao.com, reject  # 误杀风险，已停用
+# host-suffix, re.m.taobao.com, reject  # 误杀风险，已停用
+# host-suffix, ai.taobao.com, reject  # 误杀风险，已停用
