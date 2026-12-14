@@ -75,23 +75,17 @@ host, frontier-quic-test.bytedance.com, reject
 host, mon.zijieapi.com, reject
 host, bds.snssdk.com, reject
 host, dm.bytedance.com, reject
-host, dm.pstatp.com, reject
-host, dm.toutiao.com, reject
 host, s3a.pstatp.com, reject
-host, sdfp.snssdk.com, reject
 host, tosv.boe.byted.org, reject
 host, tosv.byted.org, reject
-host, extlog.snssdk.com, reject
 host, mssdk-bu.bytedance.com, reject
 host, toblog.ctobsnssdk.com, reject
 host, mssdk.volces.com, reject
 host, pangolin.snssdk.com, reject
 host, gromore.pangolin-sdk-toutiao.com, reject
-host-keyword, -ad-sign.byteimg.com, reject
 host-keyword, log-api.pangolin-sdk-toutiao, reject
 host-keyword, -ad.byteoversea.com, reject
 host-keyword, video-cn.snssdk.com, reject
-host-keyword, asiad.byteactivity, reject
 
 # 中国移动广告/统计域名
 host-suffix, cmicapm.com, reject
@@ -132,10 +126,9 @@ host, sdk.e.qq.com, reject
 host, p.l.qq.com, reject
 host, us.l.qq.com, reject
 host, tangram.e.qq.com, reject
-host-suffix, imtmp.net, reject
-host-suffix, rqd.qq.com, reject
-host-suffix, wup.imtt.qq.com, reject
-host-suffix, e.qq.com, reject
+# host-suffix, imtmp.net, reject  # 误杀风险，已停用
+# host-suffix, rqd.qq.com, reject  # 崩溃上报域，误杀风险，已停用
+# host-suffix, wup.imtt.qq.com, reject  # 误杀风险，已停用
 host, amsweb-cdn-gz-1258344696.file.myqcloud.com, reject
 host, wallpaper-1258344696.file.myqcloud.com, reject
 host, xs.gdt.qq.com, reject
@@ -148,7 +141,7 @@ host, ios.video.mpush.qq.com, reject
 host, pgdt.gtimg.cn, reject
 host, tpns.qq.com, reject
 host, vv6.video.qq.com, reject
-host-suffix, l.qq.com, reject
+# host-suffix, l.qq.com, reject  # 整域过宽，已停用（具体子域已单列）
 host-keyword, trace.qq.com, reject
 host-keyword, trace.video.qq.com, reject
 host, ugchsy.gtimg.com, reject
@@ -158,13 +151,12 @@ host, iacc.qq.com, reject
 host, tux.qq.com, reject
 host, aegis.qq.com, reject
 host, rdelivery.qq.com, reject
-host-suffix, static-res.qq.com, reject
-host-suffix, gdtimg.com, reject
-host-suffix, video.mpush.qq.com, reject
-host-suffix, api.poll.video.qq.com, reject
-host-suffix, tpns.tencent.com, reject
-host-suffix, omgmta.qq.com, reject
-host-suffix, omgmta1.qq.com, reject
+# host-suffix, static-res.qq.com, reject  # 静态资源域，误杀风险，已停用
+# host-suffix, video.mpush.qq.com, reject  # 推送域，误杀风险，已停用
+# host-suffix, api.poll.video.qq.com, reject  # 误杀风险，已停用
+host, stat.tpns.tencent.com, reject
+# host-suffix, omgmta.qq.com, reject  # 误杀风险，已停用
+# host-suffix, omgmta1.qq.com, reject  # 误杀风险，已停用
 host-keyword, track.qq.com, reject
 host-keyword, pgdt.gtimg.c, reject
 host-keyword, 1258344696.file.myqcloud.com, reject
@@ -173,7 +165,6 @@ host, p2.l.qq.com, reject
 host, rpt.gdt.qq.com, reject
 host, v3.gdt.qq.com, reject
 host-suffix, tetrack.qq.com, reject
-host, stat.tpns.tencent.com, reject
 host, wallpaper-test-1258344696.file.myqcloud.com, reject
 
 # 中国联通开屏广告域名
