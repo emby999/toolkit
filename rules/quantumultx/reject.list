@@ -66,7 +66,7 @@ host, xg.pinduoduo.com, reject
 host, apm.pinduoduo.com, reject
 host, th.pinduoduo.com, reject
 host, meta.pinduoduo.com, reject
-host-suffix, pddpic.com, reject
+# host-suffix, pddpic.com, reject  # 图片CDN整域误杀，已停用
 
 # 汽水音乐广告/日志域名
 host, frontier-aweme-hl.snssdk.com, reject
