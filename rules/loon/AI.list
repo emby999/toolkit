@@ -1,6 +1,6 @@
 #!name=AI分流合集
 #!desc=仅收录国内直连不可用、需走代理节点的 AI 服务
-#!date=2026-12-15 08:08:52
+#!date=2026-12-15 15:32:09
 #############################################
 # 收录标准：国内直连无法正常使用（GFW / 官方不支持大陆）才进本列表。
 # 已排除可直连产品：Trae、Manus、Cursor、JetBrains AI、Windsurf/Codeium/Devin、
@@ -159,4 +159,20 @@ DOMAIN-SUFFIX, hf.space
 # Cerebras
 DOMAIN-SUFFIX, cerebras.ai
 # === 我的规则（custom.txt 合并，勿手动改）===
-DOMAIN-SUFFIX,auth.meta.com
+DOMAIN-SUFFIX,museai.com
+DOMAIN,hatch.club
+DOMAIN,meta-ohttp-config-prod.fastly-edge.com
+DOMAIN,meta-ohttp-relay-prod.fastly-edge.com
+DOMAIN,shortwave.facebook.com
+DOMAIN,edge-metaclaw.c10r.facebook.com
+DOMAIN,edge-metaclaw-http.c10r.facebook.com
+DOMAIN,ep7.facebook.com
+DOMAIN,auth.meta.com
+DOMAIN,accounts.meta.com
+DOMAIN,accountscenter.meta.com
+DOMAIN,gateway.accountscenter.meta.com
+DOMAIN,meta.graph.meta.com
+DOMAIN,ar.graph.meta.com
+DOMAIN,graph.facebook.com
+DOMAIN,b-graph.facebook.com
+DOMAIN,connect.facebook.net

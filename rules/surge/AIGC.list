@@ -1,5 +1,5 @@
 # REPO: https://github.com/emby999/Surge
-# UPDATED: 2026-12-15 08:08:52
+# UPDATED: 2026-12-15 15:32:09
 # TOTAL: 436
 
 # ======= 手动维护规则 ========
@@ -442,4 +442,21 @@ IP-CIDR,64.23.132.171/32,no-resolve
 IP-CIDR6,2604:F20::/32,no-resolve
 IP-CIDR6,2607:6BC0::/32,no-resolve
 # === 我的规则（custom.txt 合并，勿手动改）===
-DOMAIN-SUFFIX,auth.meta.com
+DOMAIN-SUFFIX,museai.com
+DOMAIN,hatch.ecto1.ai
+DOMAIN,hatch.club
+DOMAIN,node.hatch.one
+DOMAIN,meta-ohttp-config-prod.fastly-edge.com
+DOMAIN,meta-ohttp-relay-prod.fastly-edge.com
+DOMAIN,shortwave.facebook.com
+DOMAIN,edge-metaclaw.c10r.facebook.com
+DOMAIN,edge-metaclaw-http.c10r.facebook.com
+DOMAIN,ep7.facebook.com
+DOMAIN,auth.meta.com
+DOMAIN,accounts.meta.com
+DOMAIN,accountscenter.meta.com
+DOMAIN,gateway.accountscenter.meta.com
+DOMAIN,meta.graph.meta.com
+DOMAIN,ar.graph.meta.com
+DOMAIN,b-graph.facebook.com
+DOMAIN,connect.facebook.net
