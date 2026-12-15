@@ -1,4 +1,28 @@
 # 我的规则，一行一条，说明见 rules/README.md
 
-DOMAIN-SUFFIX,auth.meta.com,人工智能
+# Meta Muse 核心域
 host-suffix, muse.ai, 人工智能
+host-suffix, metaaivm.com, 人工智能
+host-suffix, metaaiusercontent.com, 人工智能
+host-suffix, meta.ai, 人工智能
+host-suffix, museai.com, 人工智能
+host, hatch.ecto1.ai, 人工智能
+host, hatch.club, 人工智能
+host, node.hatch.one, 人工智能
+host, meta-ohttp-config-prod.fastly-edge.com, 人工智能
+host, meta-ohttp-relay-prod.fastly-edge.com, 人工智能
+host, shortwave.facebook.com, 人工智能
+host, edge-metaclaw.c10r.facebook.com, 人工智能
+host, edge-metaclaw-http.c10r.facebook.com, 人工智能
+host, ep7.facebook.com, 人工智能
+
+# Meta 登录鉴权域
+host, auth.meta.com, 人工智能
+host, accounts.meta.com, 人工智能
+host, accountscenter.meta.com, 人工智能
+host, gateway.accountscenter.meta.com, 人工智能
+host, meta.graph.meta.com, 人工智能
+host, ar.graph.meta.com, 人工智能
+host, graph.facebook.com, 人工智能
+host, b-graph.facebook.com, 人工智能
+host, connect.facebook.net, 人工智能
