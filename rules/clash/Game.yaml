@@ -1,6 +1,6 @@
 # REPO: https://github.com/emby999/Clash
-# UPDATED: 2026-12-15 15:34:04
-# TOTAL: 164
+# UPDATED: 2026-12-16 08:08:48
+# TOTAL: 170
 
 payload:
   # ======= PlayStation（LM-Firefly） ========
@@ -170,3 +170,9 @@ payload:
   - DOMAIN-SUFFIX,bethesda.net
   - DOMAIN-SUFFIX,bethesdagamestudios.com
   - DOMAIN-SUFFIX,bethsoft.com
+  - DOMAIN-SUFFIX,doom.com
+  - DOMAIN-SUFFIX,elderscrolls.com
+  - DOMAIN-SUFFIX,forza.net
+  - DOMAIN-SUFFIX,minecraft-services.net
+  - DOMAIN-SUFFIX,minecraftservices.com
+  - DOMAIN-SUFFIX,xbox

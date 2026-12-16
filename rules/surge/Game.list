@@ -1,6 +1,6 @@
 # REPO: https://github.com/emby999/Surge
-# UPDATED: 2026-12-15 15:34:04
-# TOTAL: 162
+# UPDATED: 2026-12-16 08:08:48
+# TOTAL: 168
 
 # ======= PlayStation（LM-Firefly） ========
 DOMAIN-SUFFIX,playstation.com
@@ -167,3 +167,9 @@ DOMAIN-SUFFIX,beth.games
 DOMAIN-SUFFIX,bethesda.net
 DOMAIN-SUFFIX,bethesdagamestudios.com
 DOMAIN-SUFFIX,bethsoft.com
+DOMAIN-SUFFIX,doom.com
+DOMAIN-SUFFIX,elderscrolls.com
+DOMAIN-SUFFIX,forza.net
+DOMAIN-SUFFIX,minecraft-services.net
+DOMAIN-SUFFIX,minecraftservices.com
+DOMAIN-SUFFIX,xbox

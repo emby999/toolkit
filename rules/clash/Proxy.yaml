@@ -1,6 +1,6 @@
 # REPO: https://github.com/emby999/Clash
-# UPDATED: 2026-12-15 15:34:04
-# TOTAL: 27320
+# UPDATED: 2026-12-16 08:08:48
+# TOTAL: 27323
 
 payload:
   # ======= 手动维护规则 ========
@@ -23305,6 +23305,7 @@ payload:
   - DOMAIN-SUFFIX,timestalks.com
   - DOMAIN-SUFFIX,timeweb.cloud
   - DOMAIN-SUFFIX,timeweb.com
+  - DOMAIN-SUFFIX,timeweb.org
   - DOMAIN-SUFFIX,timeweb.tech
   - DOMAIN-SUFFIX,timewebcloud.kz
   - DOMAIN-SUFFIX,timi1.me
@@ -23769,11 +23770,14 @@ payload:
   - DOMAIN-SUFFIX,tw-blog.com
   - DOMAIN-SUFFIX,tw.jiepang.com
   - DOMAIN-SUFFIX,tw01.org
+  - DOMAIN-SUFFIX,tw1.ru
+  - DOMAIN-SUFFIX,tw1.su
   - DOMAIN-SUFFIX,tw985.com
   - DOMAIN-SUFFIX,twapperkeeper.com
   - DOMAIN-SUFFIX,twaud.io
   - DOMAIN-SUFFIX,twavking.com
   - DOMAIN-SUFFIX,twblogger.com
+  - DOMAIN-SUFFIX,twc1.net
   - DOMAIN-SUFFIX,twca.com.tw
   - DOMAIN-SUFFIX,twcomix.com
   - DOMAIN-SUFFIX,twcstorage.ru
@@ -24023,6 +24027,7 @@ payload:
   - DOMAIN-SUFFIX,underhentai.net
   - DOMAIN-SUFFIX,underlords.com
   - DOMAIN-SUFFIX,underwoodammo.com
+  - DOMAIN-SUFFIX,undetectable.ai
   - DOMAIN-SUFFIX,unext-info.jp
   - DOMAIN-SUFFIX,unext.co.jp
   - DOMAIN-SUFFIX,unext.jp
@@ -25371,6 +25376,7 @@ payload:
   - DOMAIN-SUFFIX,webshare.io
   - DOMAIN-SUFFIX,website-files.com
   - DOMAIN-SUFFIX,website.new
+  - DOMAIN-SUFFIX,webtm.ru
   - DOMAIN-SUFFIX,webtoons.com
   - DOMAIN-SUFFIX,webtoonscorp.com
   - DOMAIN-SUFFIX,webtype.com
@@ -26889,6 +26895,7 @@ payload:
   - DOMAIN-SUFFIX,youtrannytube.com
   - DOMAIN-SUFFIX,youtu.be
   - DOMAIN-SUFFIX,youtube
+  - DOMAIN-SUFFIX,youtube-3rd-party.com
   - DOMAIN-SUFFIX,youtube-nocookie.com
   - DOMAIN-SUFFIX,youtube.ae
   - DOMAIN-SUFFIX,youtube.al
