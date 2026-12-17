@@ -210,3 +210,129 @@ host, hc-ssp.sm.cn, reject
 
 # 百度网盘净化广告域名
 host, fc-video.cdn.bcebos.com, reject
+
+# 知乎净化分流规则（自重写移出）
+user-agent, AVOS*, reject
+host, appcloud.zhihu.com, reject
+host, appcloud2.in.zhihu.com, reject
+host, mqtt.zhihu.com, reject
+host, sugar.zhihu.com, reject
+host, crash2.zhihu.com, reject
+ip-cidr, 118.89.204.198/32, reject
+ip6-cidr, 2402:4e00:1200:ed00:0:9089:6dac:96b6/128, reject
+
+# 番茄小说净化分流规则（自重写移出）
+host, ug-sinfonlinea.bytedance.com, reject
+host, dig.bdurl.net, reject
+host, activity-ag.awemeughun.com, reject
+host, mcs.snssdk.com, reject
+host, tnc3-alisc1.snssdk.com, reject
+host, security-lq.snssdk.com, reject
+host, tnc3-aliec2.snssdk.com, reject
+host, v6-novelapp.ixigua.com, reject
+host-suffix, novelapp.ixigua.com, reject
+host-suffix, default.ixigua.com, reject
+host, msync-im1-vip6-std.easemob.com, reject
+host, apd-pcdnwxlogin.teg.tencent-cloud.net, reject
+host, api.iegadp.qq.com, reject
+host-suffix, byteorge.com, reject
+ip-cidr, 49.71.37.101/32, reject
+ip-cidr, 117.71.105.23/32, reject
+ip-cidr, 218.94.207.205/32, reject
+ip-cidr, 117.92.229.188/32, reject
+ip-cidr, 101.36.166.16/32, reject
+ip-cidr, 180.96.2.114/32, reject
+
+# 爱奇艺净化分流规则（自重写移出）
+host, api.iqiyi.com, reject
+host, cr-status.iqiyi.com, reject
+host, f74f7f7765f8a2f6.ngaa.net.cn, reject
+host, ef-dongfeng.tanx.com, reject
+host, iqiyim.adtrack.enlightent.cn, reject
+host, t7z.cupid.iqiyi.com, reject
+host, t7z.cupid.ptqy.gitv.tv, reject
+host-suffix, cupid.iqiyi.com, reject
+host-suffix, t7z.cupid.iqiyi.com, reject
+host-suffix, static-s.iqiyi.com, reject
+host-suffix, a.ckm.iqiyi.com, reject
+host-suffix, ad.m.iqiyi.com, reject
+host-suffix, afp.iqiyi.com, reject
+host-suffix, api.cupid.iqiyi.com, reject
+host-suffix, api.cupid.qiyi.com, reject
+host-suffix, c.uaa.iqiyi.com, reject
+host-suffix, cloudpush.iqiyi.com, reject
+host-suffix, cm.passport.iqiyi.com, reject
+host-suffix, count.game.pps.tv, reject
+host-suffix, emoticon.sns.iqiyi.com, reject
+host-suffix, gamecenter.iqiyi.com, reject
+host-suffix, mbdlog.iqiyi.com, reject
+host-suffix, msg.iqiyi.com, reject
+host-suffix, msg.video.qiyi.com, reject
+host-suffix, msg2.video.qiyi.com, reject
+host-suffix, static.g.iqiyi.com, reject
+host-suffix, static.g.ppstream.com, reject
+host-suffix, store.iqiyi.com, reject
+host-suffix, tracker.sns.iqiyi.com, reject
+host-suffix, yuedu.iqiyi.com, reject
+host-suffix, msga.cupid.iqiyi.com, reject
+host-suffix, nl.notice.iqiyi.com, reject
+host-suffix, nl.rcd.iqiyi.com, reject
+host-suffix, notice.iqiyi.com, reject
+host-suffix, noxagile.duapp.com, reject
+host-suffix, paopao.iqiyi.com, reject
+host-suffix, policy.video.iqiyi.com, reject
+host-suffix, ifacelog.iqiyi.com, reject
+ip-cidr, 203.107.63.154/32, reject
+ip-cidr, 101.227.97.240/32, reject
+ip-cidr, 101.227.200.11/32, reject
+ip-cidr, 101.227.200.28/32, reject
+ip-cidr, 124.192.153.42/32, reject
+
+# Soul净化分流规则（自重写移出）
+host, soul-ad.soulapp.cn, reject
+host, ad-r.soulapp.cn, reject
+host, ad-reward.soulapp.cn, reject
+host-suffix, cdn.soulapp.cn, reject
+ip-cidr, 47.56.131.76/32, reject
+ip-cidr, 47.97.215.55/32, reject
+ip-cidr, 47.99.42.29/32, reject
+ip-cidr, 120.27.235.201/32, reject
+ip-cidr, 121.196.197.147/32, reject
+
+# 贴吧净化分流规则（自重写移出）
+ip-cidr, 180.76.76.200/32, reject
+
+# 优酷净化分流规则（自重写移出）
+host-suffix, partner.uc.cn, reject
+host-suffix, ubixioe.com, reject
+host-suffix, uczzd.cn, reject
+host-suffix, ranfenghd.com, reject
+host-suffix, zconfig.alibabausercontent.com, reject
+host-suffix, bgg.baidu.com, reject
+host-suffix, adx-core.youku.com, reject
+host-suffix, adx-open-service.youku.com, reject
+host-suffix, rhdc-acs.youku.com, reject
+host, httpdns.alicdn.com, reject
+host, adsmind.ugdtimg.com, reject
+host, amdc.m.youku.com, reject
+host, apiv4-iyes.youku.com, reject
+host, yk-ssp.ad.youku.com, reject
+host, ykad-data.youku.com, reject
+host, ad.mobile.youku.com, reject
+host-suffix, ad.api.3g.tudou.com, reject
+host-suffix, ad.api.3g.youku.com, reject
+host-suffix, ad.api.mobile.youku.com, reject
+host-suffix, gamex.mobile.youku.com, reject
+host-suffix, p.l.youku.com, reject
+host-suffix, r.l.youku.com, reject
+host-suffix, v.l.youku.com, reject
+host-suffix, l.ykimg.com, reject
+host-suffix, p-log.ykimg.com, reject
+host-suffix, s.p.youku.com, reject
+host-suffix, tdrec.youku.com, reject
+host-suffix, test.ott.youku.com, reject
+
+# 车来了净化分流规则（自重写移出）
+host-suffix, atrace.chelaile.net.cn, reject
+host, logs.chelaile.net.cn, reject
+host, ad.chelaile.net.cn, reject
