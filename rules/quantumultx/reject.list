@@ -190,8 +190,6 @@ host, app.biliapi.net, reject
 # ===== 以下为新增 App 净化中移出的广告域名拦截（2026-12-17）=====
 # 说明：域名拦截走分流规则 REJECT，不进重写 MITM，避免 QX 解密过多域名崩溃断开
 
-# 京东净化广告域名
-host, api.m.jd.com, reject
 
 # 美团净化广告域名
 host, img.meituan.net, reject
