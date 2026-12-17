@@ -206,3 +206,6 @@ host, www1.elecfans.com, reject
 host, amap-aos-info-nogw.amap.com, reject
 host, m5.amap.com, reject
 host, optimus-ads.amap.com, reject
+
+# Keep净化广告域名
+host, hc-ssp.sm.cn, reject
