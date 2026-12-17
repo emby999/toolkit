@@ -209,3 +209,6 @@ host, optimus-ads.amap.com, reject
 
 # Keep净化广告域名
 host, hc-ssp.sm.cn, reject
+
+# 百度网盘净化广告域名
+host, fc-video.cdn.bcebos.com, reject
