@@ -1,6 +1,6 @@
 # REPO: https://github.com/emby999/Surge
-# UPDATED: 2026-12-16 08:08:48
-# TOTAL: 436
+# UPDATED: 2026-12-17 08:08:49
+# TOTAL: 437
 
 # ======= 手动维护规则 ========
 # Cursor
@@ -418,6 +418,7 @@ DOMAIN-SUFFIX,tron-sg.bytelemon.com
 DOMAIN-SUFFIX,turn.livekit.cloud
 DOMAIN-SUFFIX,typesafe.ai
 DOMAIN-SUFFIX,udio.com
+DOMAIN-SUFFIX,undetectable.ai
 DOMAIN-SUFFIX,v0.app
 DOMAIN-SUFFIX,v0.dev
 DOMAIN-SUFFIX,vibes.ai
