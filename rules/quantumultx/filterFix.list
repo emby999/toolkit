@@ -133,3 +133,6 @@ host-keyword, trip.com, direct
 ip-cidr, 192.168.0.1/24, direct
 # > 天翼网关
 ip-cidr, 192.168.1.1/24, direct
+
+# > PingMe 签到脚本（api 域名被 reject 误杀，放行走代理）
+host-suffix, pingmeapp.net, proxy
