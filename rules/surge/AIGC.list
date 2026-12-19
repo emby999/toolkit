@@ -1,13 +1,12 @@
 # REPO: https://github.com/emby999/Surge
-# UPDATED: 2026-12-18 21:19:48
-# TOTAL: 439
+# UPDATED: 2026-12-19 08:09:22
+# TOTAL: 438
 
 # ======= 手动维护规则 ========
 # Cursor
 DOMAIN-SUFFIX,cursor.com
 DOMAIN-SUFFIX,cursor.sh
 # ======= EAlyce ========
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN,ai.developer.meta.com
 DOMAIN,ai.google.dev
 DOMAIN,aicode.clients.google.com
