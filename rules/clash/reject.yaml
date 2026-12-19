@@ -71,9 +71,9 @@ payload:
   - DOMAIN,s3a.pstatp.com
   - DOMAIN,tosv.boe.byted.org
   - DOMAIN,tosv.byted.org
-  - DOMAIN,mssdk-bu.bytedance.com
+  # Clash掐接口会挂宝箱/主功能，仅QX空回可用: - DOMAIN,mssdk-bu.bytedance.com
   - DOMAIN,toblog.ctobsnssdk.com
-  - DOMAIN,mssdk.volces.com
+  # Clash掐接口会挂宝箱/主功能，仅QX空回可用: - DOMAIN,mssdk.volces.com
   - DOMAIN,pangolin.snssdk.com
   - DOMAIN,gromore.pangolin-sdk-toutiao.com
   - DOMAIN-KEYWORD,log-api.pangolin-sdk-toutiao
@@ -172,16 +172,16 @@ payload:
   - IP-CIDR,118.89.204.198/32
   - IP-CIDR6,2402:4e00:1200:ed00:0:9089:6dac:96b6/128
   # 番茄小说净化分流规则（自重写移出）
-  - DOMAIN,ug-sinfonlinea.bytedance.com
+  # Clash掐接口会挂宝箱/主功能，仅QX空回可用: - DOMAIN,ug-sinfonlinea.bytedance.com
   - DOMAIN,dig.bdurl.net
-  - DOMAIN,activity-ag.awemeughun.com
-  - DOMAIN,mcs.snssdk.com
-  - DOMAIN,tnc3-alisc1.snssdk.com
-  - DOMAIN,security-lq.snssdk.com
-  - DOMAIN,tnc3-aliec2.snssdk.com
-  - DOMAIN,v6-novelapp.ixigua.com
-  - DOMAIN-SUFFIX,novelapp.ixigua.com
-  - DOMAIN-SUFFIX,default.ixigua.com
+  # Clash掐接口会挂宝箱/主功能，仅QX空回可用: - DOMAIN,activity-ag.awemeughun.com
+  # Clash掐接口会挂宝箱/主功能，仅QX空回可用: - DOMAIN,mcs.snssdk.com
+  # Clash掐接口会挂宝箱/主功能，仅QX空回可用: - DOMAIN,tnc3-alisc1.snssdk.com
+  # Clash掐接口会挂宝箱/主功能，仅QX空回可用: - DOMAIN,security-lq.snssdk.com
+  # Clash掐接口会挂宝箱/主功能，仅QX空回可用: - DOMAIN,tnc3-aliec2.snssdk.com
+  # Clash掐接口会挂宝箱/主功能，仅QX空回可用: - DOMAIN,v6-novelapp.ixigua.com
+  # Clash掐接口会挂宝箱/主功能，仅QX空回可用: - DOMAIN-SUFFIX,novelapp.ixigua.com
+  # Clash掐接口会挂宝箱/主功能，仅QX空回可用: - DOMAIN-SUFFIX,default.ixigua.com
   - DOMAIN,msync-im1-vip6-std.easemob.com
   - DOMAIN,apd-pcdnwxlogin.teg.tencent-cloud.net
   - DOMAIN,api.iegadp.qq.com
