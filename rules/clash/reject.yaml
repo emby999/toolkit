@@ -62,12 +62,12 @@ payload:
   - DOMAIN,meta.pinduoduo.com
   # - DOMAIN-SUFFIX,pddpic.com
   # 汽水音乐广告/日志域名
-  - DOMAIN,frontier-aweme-hl.snssdk.com
-  - DOMAIN,frontier-aweme.snssdk.com
-  - DOMAIN,frontier-quic-test.bytedance.com
+  # 抖音极速版宝箱嫌疑(长连接/视频域名)，Clash仅注释: - DOMAIN,frontier-aweme-hl.snssdk.com
+  # 抖音极速版宝箱嫌疑(长连接/视频域名)，Clash仅注释: - DOMAIN,frontier-aweme.snssdk.com
+  # 抖音极速版宝箱嫌疑(长连接/视频域名)，Clash仅注释: - DOMAIN,frontier-quic-test.bytedance.com
   - DOMAIN,mon.zijieapi.com
-  - DOMAIN,bds.snssdk.com
-  - DOMAIN,dm.bytedance.com
+  # 抖音极速版宝箱嫌疑(长连接/视频域名)，Clash仅注释: - DOMAIN,bds.snssdk.com
+  # 抖音极速版宝箱嫌疑(长连接/视频域名)，Clash仅注释: - DOMAIN,dm.bytedance.com
   - DOMAIN,s3a.pstatp.com
   - DOMAIN,tosv.boe.byted.org
   - DOMAIN,tosv.byted.org
@@ -78,7 +78,7 @@ payload:
   - DOMAIN,gromore.pangolin-sdk-toutiao.com
   - DOMAIN-KEYWORD,log-api.pangolin-sdk-toutiao
   - DOMAIN-KEYWORD,-ad.byteoversea.com
-  - DOMAIN-KEYWORD,video-cn.snssdk.com
+  # 抖音极速版宝箱嫌疑(长连接/视频域名)，Clash仅注释: - DOMAIN-KEYWORD,video-cn.snssdk.com
   # 中国移动广告/统计域名
   - DOMAIN-SUFFIX,cmicapm.com
   - DOMAIN,jiguang.coc.10086.cn
@@ -93,7 +93,7 @@ payload:
   - DOMAIN,e.qq.com
   - DOMAIN-SUFFIX,pangolin-sdk-toutiao.com
   - DOMAIN-SUFFIX,pglstatp-toutiao.com
-  - DOMAIN-SUFFIX,bytegoofy.com
+  # 抖音极速版宝箱嫌疑(长连接/视频域名)，Clash仅注释: - DOMAIN-SUFFIX,bytegoofy.com
   - DOMAIN,cfgc.zztfly.com
   - DOMAIN,cfgc.flysleep.cn
   # 腾讯视频广告/统计域名
