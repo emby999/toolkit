@@ -1,6 +1,6 @@
 # REPO: https://github.com/emby999/Surge
-# UPDATED: 2026-12-20 08:09:04
-# TOTAL: 168
+# UPDATED: 2026-12-21 08:09:09
+# TOTAL: 170
 
 # ======= PlayStation（LM-Firefly） ========
 DOMAIN-SUFFIX,playstation.com
@@ -70,6 +70,8 @@ DOMAIN-SUFFIX,thewonderful101.com
 DOMAIN-SUFFIX,wariolandshakeit.com
 DOMAIN-SUFFIX,wariowarediy.com
 DOMAIN-SUFFIX,yoshisnewisland.com
+DOMAIN-SUFFIX,nentindo.net
+DOMAIN-SUFFIX,pokemon-unitepgame.com
 DOMAIN-SUFFIX,ac-pocketcamp.com
 DOMAIN-SUFFIX,diddykongracing.com
 DOMAIN-SUFFIX,dkr.com
@@ -159,6 +161,12 @@ DOMAIN-SUFFIX,xboxplayanywhere.com
 DOMAIN-SUFFIX,xboxservices.com
 DOMAIN-SUFFIX,xboxstudios.com
 DOMAIN-SUFFIX,xbx.lv
+DOMAIN-SUFFIX,doom.com
+DOMAIN-SUFFIX,elderscrolls.com
+DOMAIN-SUFFIX,forza.net
+DOMAIN-SUFFIX,minecraft-services.net
+DOMAIN-SUFFIX,minecraftservices.com
+DOMAIN-SUFFIX,xbox
 DOMAIN-SUFFIX,callersbane.com
 DOMAIN-SUFFIX,minecraft.net
 DOMAIN-SUFFIX,minecraftshop.com
@@ -167,9 +175,3 @@ DOMAIN-SUFFIX,beth.games
 DOMAIN-SUFFIX,bethesda.net
 DOMAIN-SUFFIX,bethesdagamestudios.com
 DOMAIN-SUFFIX,bethsoft.com
-DOMAIN-SUFFIX,doom.com
-DOMAIN-SUFFIX,elderscrolls.com
-DOMAIN-SUFFIX,forza.net
-DOMAIN-SUFFIX,minecraft-services.net
-DOMAIN-SUFFIX,minecraftservices.com
-DOMAIN-SUFFIX,xbox
