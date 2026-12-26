@@ -1,6 +1,6 @@
 # REPO: https://github.com/emby999/Clash
-# UPDATED: 2026-12-25 08:18:02
-# TOTAL: 26914
+# UPDATED: 2026-12-26 08:18:02
+# TOTAL: 26915
 
 payload:
   # ======= 手动维护规则 ========
@@ -24981,6 +24981,7 @@ payload:
   - DOMAIN-SUFFIX,weldberies.ru
   - DOMAIN-SUFFIX,weldberres.ru
   - DOMAIN-SUFFIX,weldberric.ru
+  - DOMAIN-SUFFIX,welib.gl
   - DOMAIN-SUFFIX,wellberes.ru
   - DOMAIN-SUFFIX,wellberies.ru
   - DOMAIN-SUFFIX,wellfuckedwife.com

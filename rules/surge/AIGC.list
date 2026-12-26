@@ -1,6 +1,6 @@
 # REPO: https://github.com/emby999/Surge
-# UPDATED: 2026-12-25 08:18:02
-# TOTAL: 574
+# UPDATED: 2026-12-26 08:18:02
+# TOTAL: 578
 
 # ======= 手动维护规则 ========
 # Cursor
@@ -21,6 +21,8 @@ DOMAIN,alkalicore-pa.clients.google.com
 DOMAIN,alkalicore-pa.clients6.google.com
 DOMAIN,alkalimakersuite-pa.clients.google.com
 DOMAIN,alkalimakersuite-pa.clients6.google.com
+DOMAIN,alkalimakersuiteapplets.pa.clients.google.com
+DOMAIN,alkalimakersuiteapplets.pa.clients6.google.com
 DOMAIN,anthropic-com.ghost.io
 DOMAIN,anthropic.auth0.com
 DOMAIN,anthropic.com.cdn.cloudflare.net
@@ -113,6 +115,7 @@ DOMAIN,js.stripe.com
 DOMAIN,jules.google.com
 DOMAIN,kieai.redpandaai.co
 DOMAIN,labs.google
+DOMAIN,labstailwind.pa.googleapis.com
 DOMAIN,llama.developer.meta.com
 DOMAIN,location.microsoft.com
 DOMAIN,makersuite.google.com
@@ -183,6 +186,7 @@ DOMAIN-SUFFIX,agentclientprotocol.com
 DOMAIN-SUFFIX,ai.azure.com
 DOMAIN-SUFFIX,ai.cloudflare.com
 DOMAIN-SUFFIX,ai.com
+DOMAIN-SUFFIX,ai.dev
 DOMAIN-SUFFIX,ai.google.dev
 DOMAIN-SUFFIX,ai.meta.com
 DOMAIN-SUFFIX,ai.studio
