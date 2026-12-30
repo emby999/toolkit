@@ -1,0 +1,32 @@
+# Quantumult X 规则集：sync-configs 由 rules/loon/Twitter.list 自动生成，策略已烘焙为 美国节点，勿手动改（改 Loon 源集或 custom.txt）
+#!name=Twitter
+#!desc=分流选择支持的地区
+#!date=2026-12-30 23:50:09
+#############################################
+
+host-suffix, ads-twitter.com, 美国节点
+host-suffix, cms-twdigitalassets.com, 美国节点
+host-suffix, periscope.tv, 美国节点
+host-suffix, pscp.tv, 美国节点
+host-suffix, t.co, 美国节点
+host-suffix, tellapart.com, 美国节点
+host-suffix, tweetdeck.com, 美国节点
+host-suffix, twimg.co, 美国节点
+host-suffix, twimg.com, 美国节点
+host-suffix, twimg.org, 美国节点
+host-suffix, twitpic.com, 美国节点
+host-suffix, twitter.biz, 美国节点
+host-suffix, twitter.com, 美国节点
+host-suffix, twitter.jp, 美国节点
+host-suffix, twittercommunity.com, 美国节点
+host-suffix, twitterflightschool.com, 美国节点
+host-suffix, twitterinc.com, 美国节点
+host-suffix, twitteroauth.com, 美国节点
+host-suffix, twitterstat.us, 美国节点
+host-suffix, twtrdns.net, 美国节点
+host-suffix, twttr.com, 美国节点
+host-suffix, twttr.net, 美国节点
+host-suffix, twvid.com, 美国节点
+host-suffix, vine.co, 美国节点
+host-suffix, x.com, 美国节点
+host-keyword, twitter, 美国节点

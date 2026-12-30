@@ -1,0 +1,5 @@
+# Quantumult X 规则集：sync-configs 由 rules/loon/GeoIP_CN.list 自动生成，策略已烘焙为 direct，勿手动改（改 Loon 源集或 custom.txt）
+# QX加到分流中，Loon、Surge加到规则中
+# https://raw.githubusercontent.com/emby999/wool_scripts/main/Loon/rule/GeoIP_CN.list
+# GeoIP China
+geoip, CN, direct

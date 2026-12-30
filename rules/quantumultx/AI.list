@@ -1,0 +1,179 @@
+# Quantumult X 规则集：sync-configs 由 rules/loon/AI.list 自动生成，策略已烘焙为 人工智能，勿手动改（改 Loon 源集或 custom.txt）
+#!name=AI分流合集
+#!desc=仅收录国内直连不可用、需走代理节点的 AI 服务
+#!date=2026-12-30 23:50:09
+#############################################
+# 收录标准：国内直连无法正常使用（GFW / 官方不支持大陆）才进本列表。
+# 已排除可直连产品：Trae、Manus、Cursor、JetBrains AI、Windsurf/Codeium/Devin、
+# Groq/OpenRouter/Cohere/Midjourney/ElevenLabs、Cloudflare AI Gateway，
+# 以及 App Store / iCloud / apple-relay 等 Apple 通用或区域策略域名。
+# 参考：MetaCubeX geosite/gfw、厂商地区支持说明、国内可用性对照。
+#############################################
+
+# OpenAI ChatGPT / Sora
+# QX 不支持，已注释: AND, ((DOMAIN-KEYWORD, chatgpt-async-webps-prod-), (DOMAIN-SUFFIX, webpubsub.azure.com))
+# QX 不支持，已注释: AND, ((DOMAIN-KEYWORD, openaicom-api-), (DOMAIN-SUFFIX, azurefd.net))
+host, chatgpt.livekit.cloud, 人工智能
+host, host.livekit.cloud, 人工智能
+host-suffix, turn.livekit.cloud, 人工智能
+host, openai.com.cdn.cloudflare.net, 人工智能
+host, openai-api.arkoselabs.com, 人工智能
+host, openaiapi-site.azureedge.net, 人工智能
+host, openaiassets.blob.core.windows.net, 人工智能
+host, openaicom.imgix.net, 人工智能
+host, openaicomproductionae4b.blob.core.windows.net, 人工智能
+host, production-openaicom-storage.azureedge.net, 人工智能
+host-suffix, chat.com, 人工智能
+host-suffix, chatgpt.com, 人工智能
+host-suffix, oaistatic.com, 人工智能
+host-suffix, oaistatsig.com, 人工智能
+host-suffix, oaiusercontent.com, 人工智能
+host-suffix, openai.com, 人工智能
+host-suffix, openai.org, 人工智能
+host-suffix, sora.com, 人工智能
+
+# GitHub Copilot / Microsoft Copilot（大陆官方不可用 / 端点不稳定）
+host, api.githubcopilot.com, 人工智能
+host, copilot-proxy.githubusercontent.com, 人工智能
+host, copilot-telemetry-service.githubusercontent.com, 人工智能
+host, copilot-telemetry.githubusercontent.com, 人工智能
+host, copilot-workspace.githubnext.com, 人工智能
+host, copilotprodattachments.blob.core.windows.net, 人工智能
+host, production-copilot-host-westus.webpubsub.azure.com, 人工智能
+host, copilot.microsoft.com, 人工智能
+host, sydney.bing.com, 人工智能
+host-suffix, githubcopilot.com, 人工智能
+host-suffix, copilot.cloud.microsoft, 人工智能
+host-suffix, copilot.com, 人工智能
+host-suffix, copilot-stg.com, 人工智能
+
+# Google Gemini / NotebookLM / DeepMind / Antigravity
+host, ai.google.dev, 人工智能
+host, aida.googleapis.com, 人工智能
+host, aicode.googleapis.com, 人工智能
+host, aisandbox-pa.googleapis.com, 人工智能
+host, aistudio.google.com, 人工智能
+host, alkalicore-pa.clients6.google.com, 人工智能
+host, alkalimakersuite-pa.clients6.google.com, 人工智能
+host, webchannel-alkalimakersuite-pa.clients6.google.com, 人工智能
+host, antigravity-pa.googleapis.com, 人工智能
+host, antigravity.googleapis.com, 人工智能
+host, appsgenaiserver-pa.clients6.google.com, 人工智能
+host, appsgenaiserver-pa.googleapis.com, 人工智能
+host, bard.google.com, 人工智能
+host, cloudaicompanion.googleapis.com, 人工智能
+host, cloudcode-pa.googleapis.com, 人工智能
+host, daily-cloudcode-pa.googleapis.com, 人工智能
+host, deepmind.com, 人工智能
+host, deepmind.google, 人工智能
+host, geller-pa.googleapis.com, 人工智能
+host, gemini.google.com, 人工智能
+host, geminiweb-pa.clients6.google.com, 人工智能
+host, generativeai.google, 人工智能
+host, generativelanguage.googleapis.com, 人工智能
+host, jules.google.com, 人工智能
+host, makersuite.google.com, 人工智能
+host, notebooklm-pa.googleapis.com, 人工智能
+host, notebooklm.googleapis.com, 人工智能
+host, notebooklm.google.com, 人工智能
+host, proactivebackend-pa.googleapis.com, 人工智能
+host, robinfrontend-pa.googleapis.com, 人工智能
+host-suffix, antigravity.google, 人工智能
+host-suffix, antigravity-unleash.goog, 人工智能
+host-suffix, gemini.google, 人工智能
+host-suffix, notebooklm.google, 人工智能
+host-suffix, jules.google, 人工智能
+host-suffix, labs.google, 人工智能
+host-suffix, flow.google, 人工智能
+host-suffix, opal.google, 人工智能
+host-suffix, gemma.ai, 人工智能
+host-suffix, ai.studio, 人工智能
+host-suffix, stitch.withgoogle.com, 人工智能
+
+# Anthropic Claude
+host, anthropic.auth0.com, 人工智能
+host, anthropic-com.ghost.io, 人工智能
+host, servd-anthropic-website.b-cdn.net, 人工智能
+host, anthropic.com.cdn.cloudflare.net, 人工智能
+host-suffix, anthropic.com, 人工智能
+host-suffix, anthropic.team, 人工智能
+host-suffix, claude.ai, 人工智能
+host-suffix, claude.app, 人工智能
+host-suffix, claude.com, 人工智能
+host-suffix, claude.dev, 人工智能
+host-suffix, claude.new, 人工智能
+host-suffix, claude.site, 人工智能
+host-suffix, clau.de, 人工智能
+host-suffix, claudeusercontent.com, 人工智能
+host-suffix, claudemcpclient.com, 人工智能
+host-suffix, claudemcpcontent.com, 人工智能
+host-suffix, claudepages.dev, 人工智能
+host-suffix, ant.dev, 人工智能
+host-suffix, antspace.dev, 人工智能
+ip-cidr, 160.79.104.0/21, 人工智能
+ip6-cidr, 2607:6bc0::/32, 人工智能
+
+# Meta AI / Muse（Meta 被墙；Muse 2026-09）
+host, hatch.ecto1.ai, 人工智能
+host, node.hatch.one, 人工智能
+host, genai-hatch-realtime.facebook.com, 人工智能
+host, meta-ai-realtime.facebook.com, 人工智能
+host, ar-genai.graph.meta.com, 人工智能
+host, imagine.meta.com, 人工智能
+host-suffix, meta.ai, 人工智能
+host-suffix, muse.ai, 人工智能
+host-suffix, metaaivm.com, 人工智能
+host-suffix, metaaiusercontent.com, 人工智能
+host-suffix, customer.prod.willow606.com, 人工智能
+
+# Perplexity AI
+host, pplx-res.cloudinary.com, 人工智能
+host, ppl-ai-file-upload.s3.amazonaws.com, 人工智能
+host-suffix, pplx.ai, 人工智能
+host-suffix, perplexity.ai, 人工智能
+host-suffix, perplexity.com, 人工智能
+
+# Mistral AI
+host, chat.mistral.ai, 人工智能
+host, console.mistral.ai, 人工智能
+host-suffix, mistral.ai, 人工智能
+
+# Grok / xAI
+host, api.x.ai, 人工智能
+host-suffix, x.ai, 人工智能
+host-suffix, grok.com, 人工智能
+host-suffix, grok.x.com, 人工智能
+host-suffix, grokusercontent.com, 人工智能
+host-suffix, grokcli.io, 人工智能
+host-suffix, grokbot.com, 人工智能
+host-suffix, grokipedia.com, 人工智能
+
+# Poe
+host-suffix, poe.com, 人工智能
+host-suffix, poecdn.net, 人工智能
+
+# Hugging Face
+host-suffix, huggingface.co, 人工智能
+host-suffix, hf.co, 人工智能
+host-suffix, hf.space, 人工智能
+
+# Cerebras
+host-suffix, cerebras.ai, 人工智能
+# === 我的规则（custom.txt 合并，勿手动改）===
+host-suffix, museai.com, 人工智能
+host, hatch.club, 人工智能
+host, meta-ohttp-config-prod.fastly-edge.com, 人工智能
+host, meta-ohttp-relay-prod.fastly-edge.com, 人工智能
+host, shortwave.facebook.com, 人工智能
+host, edge-metaclaw.c10r.facebook.com, 人工智能
+host, edge-metaclaw-http.c10r.facebook.com, 人工智能
+host, ep7.facebook.com, 人工智能
+host, auth.meta.com, 人工智能
+host, accounts.meta.com, 人工智能
+host, accountscenter.meta.com, 人工智能
+host, gateway.accountscenter.meta.com, 人工智能
+host, meta.graph.meta.com, 人工智能
+host, ar.graph.meta.com, 人工智能
+host, graph.facebook.com, 人工智能
+host, b-graph.facebook.com, 人工智能
+host, connect.facebook.net, 人工智能
