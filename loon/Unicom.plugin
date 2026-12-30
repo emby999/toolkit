@@ -1,0 +1,18 @@
+#!name = 中国联通签到
+#!desc = 联通每日签到+月签礼+签到任务+通通乡村，凭证自动续期。打开中国联通 App 一次自动抓参，每天 08:15 自动运行。原作者 xiaotaiye88。
+#!author = Whale Fall（原作者 xiaotaiye88）
+#!homepage = https://github.com/emby77/whale-cove
+#!tag = 签到,中国联通
+
+[Argument]
+arg1 = switch,true,tag=签到任务
+arg2 = switch,true,tag=抓参
+arg3 = input,"15 8 * * *",tag=定时
+
+[Script]
+http-request ^https?:\/\/(loginxx|m\.client)\.10010\.com\/mobileService\/onLine\.htm script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/jd_wrapper_loon.js?v=1.0.1, requires-body=true, timeout=60, argument=https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/unicom10010.js, tag=联通抓参-续期凭证, enable={arg2}
+http-request ^https?:\/\/(activity|act|m\.client)\.10010\.com\/ script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/jd_wrapper_loon.js?v=1.0.1, requires-body=false, timeout=60, argument=https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/unicom10010.js, tag=联通抓参-活动, enable={arg2}
+cron {arg3} script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/jd_wrapper_loon.js?v=1.0.1, timeout=600, argument=https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/unicom10010.js, tag=中国联通签到, enable={arg1}
+
+[MITM]
+hostname = loginxx.10010.com, m.client.10010.com, activity.10010.com, act.10010.com

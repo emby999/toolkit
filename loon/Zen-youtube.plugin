@@ -1,0 +1,28 @@
+#!name = YouTube增强
+#!desc = 去广告、自动最高画质、Shorts 与首页推荐过滤、原生简体字幕与独立翻译。基于 ZenmoFeiShi/Qx 适配，运行时拉取上游最新版。
+#!author = Whale Fall（原作者 TG@ZenMoFiShi）
+#!homepage = https://github.com/emby77/whale-cove
+#!tag = 去广告
+
+[Argument]
+arg1 = switch,true,tag=净化开关
+
+[Script]
+http-request ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event(?:\?.*)?$ tag=YouTube增强-净化, enable={arg1}, timeout=30, argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/yt-auto-header.js, script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/zen_wrapper_loon.js?v=1.0.1
+http-request ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(?:\?.*)?$ tag=YouTube增强-净化, enable={arg1}, requires-body=true, timeout=30, argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/yt-auto-request.js, script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/zen_wrapper_loon.js?v=1.0.1
+http-request ^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$ tag=YouTube增强-净化, enable={arg1}, requires-body=true, timeout=30, argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/yt-auto-request.js, script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/zen_wrapper_loon.js?v=1.0.1
+http-request ^https?:\/\/[\w-]+\.googlevideo\.com\/videoplayback(?:\?.*)?$ tag=YouTube增强-净化, enable={arg1}, requires-body=true, timeout=30, argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/yt-auto-request.js, script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/zen_wrapper_loon.js?v=1.0.1
+http-response ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(navigation\/resolve_url|browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|offline\/get_download_action|get_watch|config|log_event)(?:\?.*)?$ tag=YouTube增强-净化, enable={arg1}, requires-body=true, timeout=30, argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/yt-auto-response.js, script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/zen_wrapper_loon.js?v=1.0.1
+http-response ^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$ tag=YouTube增强-净化, enable={arg1}, requires-body=true, timeout=30, argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/yt-auto-response.js, script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/zen_wrapper_loon.js?v=1.0.1
+http-response ^https?:\/\/(?:(?:www|m)\.)?youtube\.com\/api\/timedtext\?(?:.*&)?ytqx_translate=zh-Hans(?:&|$) tag=YouTube增强-净化, enable={arg1}, requires-body=true, timeout=30, argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/yt-auto-response.js, script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/zen_wrapper_loon.js?v=1.0.1
+
+[Rewrite]
+^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?&ctier=L(&.+?),ctier,(.+) 302 https://$1$2$3
+^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?|initplayback(?:\?|$))).+[?&]oad(?:=|&|$) reject-200
+^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads reject-200
+^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) reject-200
+^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext reject-200
+^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player\/ad_break(?:\?.*)?$ reject-200
+
+[MITM]
+hostname = *.googlevideo.com, www.youtube.com, m.youtube.com, s.youtube.com, youtubei.googleapis.com

@@ -1,0 +1,49 @@
+#!name = 汽水音乐净化
+#!desc = 开屏/弹窗/播放器推广/视频流/会员弹窗净化（Jard1n + 可莉 + sooyaabo + 奶思四家合并）
+#!author = Whale Fall（原作者 Jard1n / 可莉 / sooyaabo / 奶思）
+#!homepage = https://github.com/emby77/whale-cove
+#!tag = 去广告,汽水音乐
+#!loon_version = 3.2.1(749)
+
+[Argument]
+arg1 = switch,true,false,tag=汽水音乐净化开关
+
+[Rewrite]
+^https://(api|api5-lq)\.qishui\.com/luna/ads/ reject-dict
+^https://(beta-luna\.douyin|api5-lq\.qishui)\.com/luna/ads/ reject-dict
+^https://webcast-open\.douyin\.com/webcast/openapi/feed/\? reject-dict
+^https://(beta-luna\.douyin|api5-lq\.qishui)\.com/luna/activities\? reject-dict
+^https://(beta-luna\.douyin|api5-lq\.qishui)\.com/luna/media_ads\? reject-dict
+^https://(beta-luna\.douyin|api5-lq\.qishui)\.com/luna/listen-video/reminder\? reject-dict
+^https://ether-pack\.pangolin-sdk-toutiao\.com/union/endcard/ reject
+^https://api-access\.pangolin-sdk-toutiao\d?\.com/api/ad/ reject
+^https://sf\d+-fe-tos\.pglstatp-toutiao\.com/obj/ad-pattern/ reject
+^https://lf-cdn-tos\.bytescm\.com/obj/static/ad/ reject
+^https://(beta-luna\.douyin|api5-lq\.qishui|api\.qishui)\.com/luna/commerce/ecommerce/order_list(\?|$) reject-dict
+^https://lf-res-\d\.douyinstatic\.com/.*/commercial_popups/ reject
+^https://(beta-luna\.douyin|api5-lq\.qishui|api\.qishui)\.com/luna/commerce/v2/commerce_info\? reject-dict
+^https://(beta-luna\.douyin|api5-lq\.qishui|api\.qishui)\.com/luna/commerce/(v2/)?upsell(s|s_config|_sort_decision)?(\?|$) reject-dict
+^https://(beta-luna\.douyin|api5-lq\.qishui|api\.qishui)\.com/luna/ads/dsp/retrieve(\?|$) reject-dict
+^https://(beta-luna\.douyin|api5-lq\.qishui|api\.qishui)\.com/luna/(v2/feed/)?listen-video/(module|tab-feed)(\?|$) reject-dict
+^https://(beta-luna\.douyin|api5-lq\.qishui|api\.qishui)\.com/luna/(acquisition|feed/mode/widget|social/mate/guidance)(\?|$) reject-dict
+^https://[^/]*-ad-sign\.byteimg\.com[^/]*/ reject
+^https://[^/]*log-api\.pangolin-sdk-toutiao[^/]*/ reject
+^https://[^/]*-ad\.byteoversea\.com[^/]*/ reject
+^https://[^/]*video-cn\.snssdk\.com[^/]*/ reject
+^https://[^/]*asiad\.byteactivity[^/]*/ reject
+
+[Script]
+http-response ^https://tnc\d-(bjlgy|ali[a-z]{2})\d?\.zijieapi\.com/get_domains/v\d/\? script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/qishui-clean.js, tag=汽水音乐-关闭 HTTPDNS/QUIC 调度（让广告请求走可拦截通道）, enable={arg1}, timeout=30, requires-body=true
+http-response ^https://(beta-luna\.douyin|api5-lq\.qishui|api\.qishui)\.com/luna/me\? script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/qishui-clean.js, tag=汽水音乐-我的页面看视频免费听歌横幅, enable={arg1}, timeout=30, requires-body=true
+http-response ^https://(beta-luna\.douyin|api5-lq\.qishui|api\.qishui)\.com/luna/feed/song-tab(\?|$) script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/qishui-clean.js, tag=汽水音乐-播放页视频流, enable={arg1}, timeout=30, requires-body=true
+http-response ^https://(beta-luna\.douyin|api5-lq\.qishui)\.com/luna/me/recently-played-media\? script-path=https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Plugin/Kelee/Script/SodaMusic_remove_ads.js, tag=汽水音乐-播放页视频流, enable={arg1}, timeout=30, requires-body=true
+http-response ^https://(beta-luna\.douyin|api5-lq\.qishui|api\.qishui)\.com/luna/card(\?|$) script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/qishui-clean.js, tag=汽水音乐-播放器提示语/关注的人喜欢了, enable={arg1}, timeout=30, requires-body=true
+http-response ^https://(beta-luna\.douyin|api5-lq\.qishui|api\.qishui)\.com/luna/more-panel(\?|$) script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/qishui-clean.js, tag=汽水音乐-歌曲详情热门视频, enable={arg1}, timeout=30, requires-body=true
+http-response ^https://conf\.qishui\.com/service/settings/v3/ script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/qishui-clean.js, tag=汽水音乐-全局设置净化（底栏/顶部标签，商城过滤，保留福利）, enable={arg1}, timeout=30, requires-body=true
+http-response ^https://(beta-luna\.douyin|api5-lq\.qishui|api\.qishui)\.com/luna/user/settings(\?|$) script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/qishui-clean.js, tag=汽水音乐-开屏弹窗开关关闭, enable={arg1}, timeout=30, requires-body=true
+http-response ^https://(beta-luna\.douyin|api5-lq\.qishui|api\.qishui)\.com/luna/ads/config(\?|$) script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/qishui-clean.js, tag=汽水音乐-开屏广告配置剥离（保留激励视频配置）, enable={arg1}, timeout=30, requires-body=true
+http-response ^https://(beta-luna\.douyin|api5-lq\.qishui)\.com/luna/ script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/qishui-clean.js, tag=汽水音乐-兜底：所有 luna 接口过商城过滤, enable={arg1}, timeout=30, requires-body=true
+http-response ^https://(beta-luna\.douyin|api5-lq\.qishui)\.com/luna/treasure/entrance/config\? script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/qishui-clean.js, tag=汽水音乐-福利页顶部商城标签净化, enable={arg1}, timeout=30, requires-body=true
+
+[MITM]
+hostname = conf.qishui.com, beta-luna.douyin.com, api.qishui.com, api5-lq.qishui.com, webcast-open.douyin.com, tnc*-*.zijieapi.com, ether-pack.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao*.com, sf*-fe-tos.pglstatp-toutiao.com, lf-cdn-tos.bytescm.com, lf-res-*.douyinstatic.com, dig.zjurl.cn, lf-webcast-gr-sourcecdn.bytegecko.com

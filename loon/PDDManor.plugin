@@ -1,0 +1,18 @@
+#!name = 拼多多多多果园
+#!desc = 多多果园三餐领水、滴水壶、达标任务、好友偷水、自动浇水。打开多多果园（微信小程序或 App）一次自动抓参，每天 7:30/12:30/19:30 运行。原作者 xiaotaiye88。
+#!author = Whale Fall（原作者 xiaotaiye88）
+#!homepage = https://github.com/emby77/whale-cove
+#!tag = 签到,拼多多
+
+[Argument]
+arg1 = switch,true,tag=果园任务
+arg2 = switch,true,tag=抓参
+arg3 = input,"30 7,12,19 * * *",tag=定时
+
+[Script]
+http-request ^https?:\/\/mobile\.yangkeduo\.com\/ script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/jd_wrapper_loon.js?v=1.0.1, requires-body=false, timeout=60, argument=https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/pdd_manor.js, tag=果园抓参-网页版, enable={arg2}
+http-request ^https?:\/\/api\.pinduoduo\.com\/api\/ script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/jd_wrapper_loon.js?v=1.0.1, requires-body=false, timeout=60, argument=https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/pdd_manor.js, tag=果园抓参-App, enable={arg2}
+cron {arg3} script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/jd_wrapper_loon.js?v=1.0.1, timeout=600, argument=https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/pdd_manor.js, tag=多多果园, enable={arg1}
+
+[MITM]
+hostname = mobile.yangkeduo.com, api.pinduoduo.com, *.yangkeduo.com

@@ -1,0 +1,17 @@
+#!name = 京东积分换话费
+#!desc = 京东「首页-赚话费」自动签到做任务，积分换话费。打开京东 App 随便逛逛自动抓 Cookie（多账号按 pt_pin 去重），每天 02:38、15:38 运行。基于 xiaotaiye88/qx-jd-scripts 的 jd_dwapp.qx.js（上游 6dylan6/jdpro）适配。脚本较大（约 920KB），首次运行加载稍慢。
+#!author = Whale Cove（原作者 xiaotaiye88 / 6dylan6）
+#!homepage = https://github.com/emby77/whale-cove
+#!tag = 签到,京东
+
+[Argument]
+arg1 = switch,true,tag=签到任务
+arg2 = switch,true,tag=抓参
+arg3 = input,"38 2,15 * * *",tag=定时
+
+[Script]
+http-request ^https?:\/\/(api\.m\.jd\.com|sh\.jd\.com)\/ tag=京东抓参-Cookie, enable={arg2}, requires-body=true, timeout=30, script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/jd_cookie_loon.js?v=1.0.0
+cron {arg3} tag=京东积分换话费, enable={arg1}, timeout=1800, script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/jd_dwapp_loon.js?v=1.0.0
+
+[MITM]
+hostname = api.m.jd.com, sh.jd.com

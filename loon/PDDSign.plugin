@@ -1,0 +1,19 @@
+#!name = 拼多多打卡
+#!desc = 拼多多每日自动打卡，进入百亿补贴会员打卡页一次自动获取或刷新 CK，每天 08:18 自动打卡。基于 ZenmoFeiShi/Qx 的 pdddk.js v1.2.0 适配。
+#!author = Whale Cove（原作者 TG@ZenMoFiShi）
+#!homepage = https://github.com/emby77/whale-cove
+#!tag = 签到,拼多多
+
+[Argument]
+arg1 = switch,true,tag=打卡任务
+arg2 = switch,true,tag=抓参
+arg3 = input,"18 8 * * *",tag=定时
+
+[Script]
+http-request ^https:\/\/m\.pinduoduo\.net\/ tag=拼多多抓参-会员页, enable={arg2}, timeout=30, script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/pdddk_loon.js?v=1.0.1
+http-request ^https:\/\/api\.pinduoduo\.com\/api\/ tag=拼多多抓参-接口, enable={arg2}, timeout=30, script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/pdddk_loon.js?v=1.0.1
+http-request ^https:\/\/mobile\.yangkeduo\.com\/ tag=拼多多抓参-网页版, enable={arg2}, timeout=30, script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/pdddk_loon.js?v=1.0.1
+cron {arg3} tag=拼多多打卡, enable={arg1}, timeout=300, script-path=https://raw.githubusercontent.com/emby999/toolkit/main/qx/pdddk_loon.js?v=1.0.1
+
+[MITM]
+hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
