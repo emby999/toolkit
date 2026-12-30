@@ -1,17 +1,18 @@
 // 中国移动签到 Loon 版（多账号，含分身）
 // 基于 ZenMoFiShi cmcc_sign 1.0.1-multi 适配 Loon。抓参：每个号（含分身）冷启动 App 后进签到页一次。
+// QX 兼容修复 v2.3.9：兼容层改 globalThis 赋值，不再 var 声明遮蔽 QX 原生 $prefs/$notify/$task（QX 用原生，Loon 才注入 shim）。
 
 if (typeof $prefs === "undefined" && typeof $persistentStore !== "undefined") {
-  var $prefs = {
+  globalThis.$prefs = {
     valueForKey: function (k) { return $persistentStore.read(k); },
     setValueForKey: function (v, k) { return $persistentStore.write(v, k); }
   };
 }
 if (typeof $notify === "undefined" && typeof $notification !== "undefined") {
-  var $notify = function (t, s, b) { $notification.post(t, s || "", b || ""); };
+  globalThis.$notify = function (t, s, b) { $notification.post(t, s || "", b || ""); };
 }
 if (typeof $task === "undefined" && typeof $httpClient !== "undefined") {
-  var $task = {
+  globalThis.$task = {
     fetch: function (opt) {
       return new Promise(function (resolve, reject) {
         var method = String(opt.method || "GET").toLowerCase();
