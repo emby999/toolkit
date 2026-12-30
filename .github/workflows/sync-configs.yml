@@ -65,6 +65,17 @@ jobs:
               txt = txt.replace('机场的订阅地址', '订阅地址')
               if path.endswith('QuantumultX.conf'):
                   txt = re.sub(r'^profile_img_url=.*\n', '', txt, flags=re.M)
+                  # KOP parser defaults policy-less rule sets to 'Shawn'; pin #policy=force-policy
+                  def _pin_policy(m):
+                      line = m.group(0)
+                      if '#policy=' in line or 'opt-parser=true' not in line:
+                          return line
+                      fp = re.search(r'force-policy=([^,]+)', line)
+                      if not fp:
+                          return line
+                      return re.sub(r'(\.list)(,)', r'\1#policy=' + fp.group(1) + r'\2', line, count=1)
+                  txt = '\n'.join(_pin_policy(re.match(r'.*', l)) if '/rules/loon/' in l or '/Loon/rule/' in l else l
+                                  for l in txt.split('\n'))
               if path.endswith('Surge.conf'):
                   txt = re.sub(r'^# > 配置作者：.*\n', '', txt, flags=re.M)
               return stamp_time(txt)
