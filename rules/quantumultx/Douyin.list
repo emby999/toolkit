@@ -1,7 +1,7 @@
 # Quantumult X 规则集：sync-configs 由 rules/loon/Douyin.list 自动生成，策略已烘焙为 大陆抖音，勿手动改（改 Loon 源集或 custom.txt）
 #!name=抖音分流
 #!desc=分流选择支持的地区
-#!date=2026-12-30 23:50:09
+#!date=2026-12-31 08:18:04
 #############################################
 
 host-suffix, amemv.com, 大陆抖音
