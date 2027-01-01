@@ -1,6 +1,6 @@
 # REPO: https://github.com/emby999/Surge
-# UPDATED: 2026-12-31 08:18:04
-# TOTAL: 27078
+# UPDATED: 2027-01-01 08:17:58
+# TOTAL: 27085
 
 # ======= 手动维护规则 ========
 # SNBFORUMS
@@ -23367,6 +23367,7 @@ DOMAIN-SUFFIX,tsumino.com
 DOMAIN-SUFFIX,tsundora.com
 DOMAIN-SUFFIX,tsuradou.noonvob.com
 DOMAIN-SUFFIX,tsyum.com
+DOMAIN-SUFFIX,tt.ru
 DOMAIN-SUFFIX,tt1069.com
 DOMAIN-SUFFIX,ttcdn-us.com
 DOMAIN-SUFFIX,ttl.com.tw

@@ -1,7 +1,7 @@
 # Quantumult X 规则集：sync-configs 由 rules/loon/AppleAll.list 自动生成，策略已烘焙为 苹果服务，勿手动改（改 Loon 源集或 custom.txt）
 #!name=Apple分流
 #!desc=分流选择支持的地区
-#!date=2026-12-31 08:18:04
+#!date=2027-01-01 08:17:58
 #############################################
 
 host, appldnld.apple.com.edgesuite.net, 苹果服务
